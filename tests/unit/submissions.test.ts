@@ -3,7 +3,9 @@ import {
   validateResume,
   MAX_RESUME_BYTES,
 } from "../../features/submissions/validation";
-import { leadSchema } from "../../features/leads/schema";
+import { leadSchema, services } from "../../features/leads/schema";
+import { aiServiceTitles } from "../../features/home/content";
+import { leadData } from "../../convex/validators";
 import { isAdminHostname, isLocalHostname } from "../../lib/admin-host";
 vi.mock("server-only", () => ({}));
 import { submissionsEnabled, getSubmissionEnv } from "../../lib/submission-env";
@@ -136,7 +138,7 @@ describe("submission protections", () => {
       company: "Example",
       contactName: "Jane Doe",
       email: "jane@example.com",
-      services: ["Customer Support"],
+      services: ["AI Customer Support"],
       message: "We need help with customer service",
       privacyConsent: true,
     };
@@ -144,10 +146,23 @@ describe("submission protections", () => {
     for (const patch of [
       { services: [] },
       { services: ["fake"] },
+      // Retired outsourcing names stay readable on stored leads but are not offered.
+      { services: ["Customer Support"] },
       { privacyConsent: false },
       { message: "tiny" },
     ])
       expect(leadSchema.safeParse({ ...lead, ...patch }).success).toBe(false);
+  });
+  it("offers the six homepage AI services on new enquiries", () => {
+    expect([...services]).toEqual([...aiServiceTitles]);
+  });
+  it("keeps stored lead services as free strings for historical names", () => {
+    const stored = leadData.fields.services as unknown as {
+      kind: string;
+      element: { kind: string };
+    };
+    expect(stored.kind).toBe("array");
+    expect(stored.element.kind).toBe("string");
   });
   it("recognizes only the configured admin host", () => {
     expect(

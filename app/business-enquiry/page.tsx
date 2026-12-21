@@ -25,7 +25,7 @@ export default async function Page({
       query={query}
       eyebrow="Work with us"
       title="Let’s talk about your business."
-      description="Tell us where your business needs outsourcing support and which TaskWavePH services interest you."
+      description="Tell us which tasks eat up your week and which TaskWavePH AI services interest you."
     >
       <p>
         {enabled

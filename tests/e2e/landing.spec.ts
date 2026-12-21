@@ -291,3 +291,166 @@ for (const width of [390, 1440]) {
     }
   });
 }
+
+test.describe("final review fixes", () => {
+  test("selecting an agent on a narrow screen brings its details into view", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/");
+    await dismissCookies(page);
+    const team = page.locator("#office");
+    const cassy = team.getByRole("button", { name: /^Cassy/ });
+    await cassy.scrollIntoViewIfNeeded();
+    await cassy.click();
+    await expect(
+      team.getByText("Replying to new support tickets"),
+    ).toBeInViewport();
+    await page
+      .locator("#waveoffice")
+      .getByRole("link", { name: /^Mabel, Wavemaker \(human\)/ })
+      .click();
+    await expect(
+      team.getByText("Reviewing agent work before it goes to the client"),
+    ).toBeInViewport();
+  });
+
+  test("pausing the demo stops its motion and no decorative loop runs forever", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/#video");
+    await dismissCookies(page);
+    const video = page.locator("#video");
+    await video.getByRole("button", { name: "Pause the demo" }).click();
+    const running = () =>
+      page.evaluate(() =>
+        document
+          .getAnimations()
+          .filter((animation) => {
+            const target = (animation.effect as KeyframeEffect | null)
+              ?.target as Element | null;
+            return (
+              !!target?.closest(".home-dark") &&
+              animation.playState === "running" &&
+              animation.effect?.getComputedTiming().iterations === Infinity
+            );
+          })
+          .map((animation) =>
+            ((animation.effect as KeyframeEffect).target as Element).className
+              .toString()
+              .slice(0, 40),
+          ),
+      );
+    await expect.poll(running).toEqual([]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(running).toEqual([]);
+  });
+
+  test("the auto-playing pipeline does not announce every step", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/#video");
+    await dismissCookies(page);
+    const panel = page.locator("#video [aria-live]");
+    await expect(panel).toHaveAttribute("aria-live", "off");
+    await page
+      .locator("#video")
+      .getByRole("button", { name: "Pause the demo" })
+      .click();
+    await expect(panel).toHaveAttribute("aria-live", "polite");
+  });
+
+  test("text on blue and green homepage surfaces meets AA contrast", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const ratios = await page.evaluate(() => {
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      // Normalise any CSS colour (rgb, oklab, …) to [r, g, b, a].
+      const rgba = (value: string) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = value;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r, g, b, a / 255];
+      };
+      const over = (top: number[], base: number[]) =>
+        [0, 1, 2].map((i) => top[i] * top[3] + base[i] * (1 - top[3]));
+      const lum = ([r, g, b]: number[]) => {
+        const c = [r, g, b].map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      };
+      const bgOf = (node: Element | null): number[] => {
+        const layers: number[][] = [];
+        for (; node; node = node.parentElement) {
+          const color = rgba(getComputedStyle(node).backgroundColor);
+          if (color[3] > 0) layers.push(color);
+          if (color[3] === 1) break;
+        }
+        let base = [10, 29, 59];
+        for (const layer of layers.reverse()) base = over(layer, base);
+        return base;
+      };
+      const ratio = (el: Element) => {
+        const bg = bgOf(el);
+        const fg = over(rgba(getComputedStyle(el).color), bg);
+        const [x, y] = [lum(fg), lum(bg)];
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+      };
+      const targets = [
+        ...document.querySelectorAll(
+          ".home-dark a, .home-dark li, .home-dark h3, .home-dark p, .home-dark button span",
+        ),
+      ].filter(
+        (el) =>
+          el.textContent?.trim() &&
+          !el.closest("[aria-hidden=true]") &&
+          !el.closest("[role=img]"),
+      );
+      return targets
+        .map((el) => ({
+          text: el.textContent!.trim().slice(0, 30),
+          r: ratio(el),
+        }))
+        .filter((item) => item.r < 4.5);
+    });
+    expect(ratios).toEqual([]);
+  });
+
+  test("the home header stays on one line at 1024px", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.goto("/");
+    const heights = await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link")
+      .evaluateAll((links) =>
+        links
+          .filter((link) => link.getBoundingClientRect().width > 0)
+          .map((link) => link.getBoundingClientRect().height),
+      );
+    expect(Math.max(...heights)).toBeLessThanOrEqual(48);
+  });
+
+  test("the sponsorship disclosure is shown even with reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#video");
+    await dismissCookies(page);
+    const disclosure = page.getByText("#ad · Sponsored content for OneMiners");
+    await expect(disclosure).toBeVisible();
+    expect(
+      await disclosure.evaluate((node) => {
+        let opacity = 1;
+        for (let el: Element | null = node; el; el = el.parentElement)
+          opacity *= Number(getComputedStyle(el).opacity);
+        return opacity;
+      }),
+    ).toBeGreaterThan(0.9);
+  });
+});

@@ -67,7 +67,7 @@ export function VideoPipeline() {
       ref={root}
       className={cn(
         "mt-10 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)_auto]",
-        !visible && "home-paused",
+        (!visible || !auto) && "home-paused",
       )}
     >
       <div>
@@ -95,7 +95,8 @@ export function VideoPipeline() {
                     className={cn(
                       "grid size-[30px] flex-none place-items-center rounded-full text-[0.8rem] font-bold",
                       state === "on" && "bg-[var(--home-amber)] text-[#0A1D3B]",
-                      state === "done" && "bg-[var(--home-green)]",
+                      state === "done" &&
+                        "bg-[var(--home-green)] text-[#0A1D3B]",
                       state === "todo" && "bg-white/15",
                     )}
                   >
@@ -105,7 +106,12 @@ export function VideoPipeline() {
                     <span className="block text-sm font-semibold">
                       {item.title}
                     </span>
-                    <span className="block text-xs text-white/70">
+                    <span
+                      className={cn(
+                        "block text-xs",
+                        state === "on" ? "text-white" : "text-white/70",
+                      )}
+                    >
                       {item.tool.split(" · ")[0]}
                     </span>
                   </span>
@@ -140,7 +146,7 @@ export function VideoPipeline() {
       </div>
 
       <div
-        aria-live="polite"
+        aria-live={running ? "off" : "polite"}
         className="rounded-2xl border border-white/12 bg-[var(--home-bg)] p-5 sm:p-6"
       >
         <p className="flex items-center gap-2 text-sm font-semibold">
@@ -279,10 +285,11 @@ function PhoneDemo() {
             <span className="text-[#F7941D]">{phone.brandBottom}</span>
           </p>
           <p className="text-sm text-white/80">{phone.site}</p>
-          <p className="absolute bottom-16 text-[0.7rem] text-white/70">
-            {phone.disclosure}
-          </p>
         </div>
+        {/* Sponsorship stays disclosed in every scene and under reduced motion. */}
+        <p className="absolute inset-x-0 bottom-12 text-center text-[0.7rem] text-white/80">
+          {phone.disclosure}
+        </p>
         <div className="absolute inset-x-4 top-3 h-1 rounded bg-white/15">
           <div className="home-progress h-full rounded bg-[#F7941D]" />
         </div>

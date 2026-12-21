@@ -80,7 +80,7 @@ export function SiteNavigation({
           mobile
             ? "block rounded-lg px-4 py-4 text-base font-medium hover:bg-secondary aria-[current=page]:bg-secondary aria-[current=page]:text-primary"
             : home
-              ? "py-3 text-[#EEF3FB] transition-colors hover:text-brand-cyan motion-reduce:transition-none"
+              ? "py-3 whitespace-nowrap text-[#EEF3FB] transition-colors hover:text-brand-cyan motion-reduce:transition-none"
               : "border-b-2 border-transparent py-3 transition-colors hover:text-primary aria-[current=page]:border-primary aria-[current=page]:text-primary motion-reduce:transition-none"
         }
       >
@@ -89,7 +89,13 @@ export function SiteNavigation({
     ));
   return (
     <>
-      <div className="hidden items-center gap-6 text-sm font-medium text-brand-navy lg:flex">
+      <div
+        className={
+          home
+            ? "hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6"
+            : "hidden items-center gap-6 text-sm font-medium text-brand-navy lg:flex"
+        }
+      >
         {links(false)}
       </div>
       <div className="lg:hidden">

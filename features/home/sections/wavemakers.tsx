@@ -22,7 +22,7 @@ export function Wavemakers() {
               key={card.title}
               className="flex gap-4 rounded-2xl border border-[var(--home-ln)] bg-[var(--home-sf)] p-5"
             >
-              <span className="grid size-9 flex-none place-items-center rounded-lg bg-[var(--home-bl)] text-sm font-bold text-white">
+              <span className="grid size-9 flex-none place-items-center rounded-lg bg-primary text-sm font-bold text-white">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>
@@ -43,7 +43,7 @@ export function Wavemakers() {
           {wavemakers.splitTitle}
         </h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl bg-[var(--home-bl)] p-6 text-white">
+          <div className="rounded-2xl bg-primary p-6 text-white">
             <h3 className="text-lg font-semibold text-white">
               {wavemakers.aiTitle}
             </h3>

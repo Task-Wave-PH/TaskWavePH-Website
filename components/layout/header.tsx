@@ -27,7 +27,7 @@ export function Header({
       className={cn(
         "sticky top-0 z-30 border-b",
         variant === "home"
-          ? "border-white/10 bg-[rgba(7,15,31,0.78)] backdrop-blur-md"
+          ? "border-white/10 bg-[rgba(10,29,59,0.94)] backdrop-blur-md"
           : "border-border bg-background",
       )}
     >
@@ -40,7 +40,13 @@ export function Header({
           aria-label="TaskWavePH home"
           className="shrink-0 rounded-sm"
         >
-          <BrandLogo eager surface={variant === "home" ? "dark" : "light"} />
+          <BrandLogo
+            eager
+            surface={variant === "home" ? "dark" : "light"}
+            className={
+              variant === "home" ? "lg:w-[170px] xl:w-[210px]" : undefined
+            }
+          />
         </Link>
         <SiteNavigation
           query={getTracking(query)}
@@ -52,7 +58,12 @@ export function Header({
               : getTrackedHref("/business-enquiry", query)
           }
         />
-        <div className="hidden lg:block">
+        <div
+          className={cn(
+            "hidden lg:block",
+            variant === "home" && "[&_a]:whitespace-nowrap",
+          )}
+        >
           {audience === "applicant" ? (
             <ApplyLink href={applyHref ?? getApplyHref(query)} compact />
           ) : (

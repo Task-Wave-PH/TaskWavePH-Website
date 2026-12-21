@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { rooms, team } from "../content";
@@ -13,6 +14,21 @@ const agents = rooms.flatMap((room) =>
 export function TeamExplorer() {
   const { selected, select } = useTeamSelection();
   const agent = agents.find((item) => item.id === selected) ?? agents[0];
+  const panel = useRef<HTMLDivElement>(null);
+  const choose = (id: string) => {
+    select(id);
+    // Below the two-column layout the details sit after every room; bring them into view.
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    requestAnimationFrame(() =>
+      panel.current?.scrollIntoView({
+        block: "nearest",
+        behavior: reduced ? "auto" : "smooth",
+      }),
+    );
+  };
   return (
     <section
       id="office"
@@ -49,7 +65,7 @@ export function TeamExplorer() {
                         <button
                           type="button"
                           aria-pressed={item.id === agent.id}
-                          onClick={() => select(item.id)}
+                          onClick={() => choose(item.id)}
                           className={cn(
                             "flex min-h-14 w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-[background-color,border-color,transform] duration-200 hover:translate-x-1 hover:border-[var(--home-bl)]",
                             item.id === agent.id
@@ -98,8 +114,10 @@ export function TeamExplorer() {
           </div>
 
           <div
+            id="agent-detail"
+            ref={panel}
             aria-live="polite"
-            className="h-fit rounded-2xl border border-[var(--home-bl)] bg-[var(--home-bg)] p-5"
+            className="h-fit scroll-mt-24 rounded-2xl border border-[var(--home-bl)] bg-[var(--home-bg)] p-5"
           >
             <div className="flex items-center gap-3">
               <span

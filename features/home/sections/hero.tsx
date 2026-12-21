@@ -29,7 +29,7 @@ export function Hero({ enquiryHref }: { enquiryHref: string }) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#waveoffice"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--home-bl)] px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               {hero.primaryCta}
               <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -45,7 +45,7 @@ export function Hero({ enquiryHref }: { enquiryHref: string }) {
         </div>
 
         <div className="relative">
-          <span className="home-float absolute -top-4 left-2 z-10 rounded-lg bg-[var(--home-bl)] px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
+          <span className="home-float absolute -top-4 left-2 z-10 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
             {hero.chips[0]}
           </span>
           <div className="rounded-2xl border border-[var(--home-ln)] bg-[var(--home-sf)] p-5 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
@@ -97,7 +97,7 @@ export function Hero({ enquiryHref }: { enquiryHref: string }) {
               </li>
             </ul>
           </div>
-          <span className="home-float-slow absolute -top-4 right-2 lg:top-auto lg:-right-2 lg:bottom-10 rounded-lg border border-[var(--home-ln)] bg-[var(--home-sf2)] px-3 py-1.5 text-xs font-semibold shadow-lg">
+          <span className="home-float-slow absolute -top-4 right-2 rounded-lg border border-[var(--home-ln)] bg-[var(--home-sf2)] px-3 py-1.5 text-xs font-semibold shadow-lg">
             {hero.chips[1]}
           </span>
           <span className="home-float absolute -bottom-4 left-8 rounded-lg border border-[var(--home-ln)] bg-[var(--home-sf2)] px-3 py-1.5 text-xs font-semibold shadow-lg">

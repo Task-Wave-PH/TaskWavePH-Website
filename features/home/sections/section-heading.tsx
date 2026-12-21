@@ -54,7 +54,7 @@ export function WaveDivider({ flip = false }: { flip?: boolean }) {
       )}
     >
       <svg
-        className="home-wave h-full w-[200%]"
+        className="h-full w-[200%]"
         viewBox="0 0 2880 64"
         preserveAspectRatio="none"
       >

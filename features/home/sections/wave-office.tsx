@@ -83,7 +83,7 @@ export function OfficeFloor() {
             {room.agents.map((agent) => (
               <li key={agent.id}>
                 <a
-                  href="#office"
+                  href="#agent-detail"
                   onClick={() => select(agent.id)}
                   aria-label={`${agent.name}, ${agent.human ? "Wavemaker (human)" : "AI agent"}: show in Meet the team`}
                   className={cn(

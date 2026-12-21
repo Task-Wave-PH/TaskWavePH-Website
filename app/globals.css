@@ -198,8 +198,11 @@
   background: var(--home-bg);
   color: var(--home-tx);
 }
-.home-dark :where(h1, h2, h3) {
-  color: var(--home-tx);
+@layer base {
+  /* Layered so colour utilities such as text-white still win. */
+  .home-dark :where(h1, h2, h3) {
+    color: var(--home-tx);
+  }
 }
 .home-dark a:focus-visible,
 .home-dark button:focus-visible,
@@ -228,11 +231,6 @@
   50% {
     opacity: 0.35;
     transform: scale(0.8);
-  }
-}
-@keyframes home-wave {
-  to {
-    transform: translateX(-50%);
   }
 }
 @keyframes home-in {
@@ -279,17 +277,15 @@
     height: 100%;
   }
 }
+/* Decorative loops stop within five seconds (WCAG 2.2.2); the video demo has its own pause control. */
 .home-float {
-  animation: home-float 6s ease-in-out infinite;
+  animation: home-float 2.4s ease-in-out 2;
 }
 .home-float-slow {
-  animation: home-float 8s ease-in-out -3s infinite;
+  animation: home-float 2.4s ease-in-out 0.6s 1;
 }
 .home-pulse {
-  animation: home-pulse 1.6s ease-in-out infinite;
-}
-.home-wave {
-  animation: home-wave 22s linear infinite;
+  animation: home-pulse 1.6s ease-in-out 3;
 }
 .home-in {
   animation: home-in 0.4s both;
@@ -316,8 +312,7 @@
 .home-paused .home-bar,
 .home-paused .home-pulse,
 .home-paused .home-float,
-.home-paused .home-float-slow,
-.home-paused .home-wave {
+.home-paused .home-float-slow {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {

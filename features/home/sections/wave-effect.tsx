@@ -46,7 +46,7 @@ export function WaveEffect() {
                     className={
                       index === 2
                         ? "grid size-8 place-items-center rounded-full bg-[var(--home-cy)] text-sm text-[#0A1D3B]"
-                        : "grid size-8 place-items-center rounded-full bg-[var(--home-bl)] text-sm text-white"
+                        : "grid size-8 place-items-center rounded-full bg-primary text-sm text-white"
                     }
                   >
                     {index + 1}
@@ -71,7 +71,7 @@ export function WaveEffect() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl bg-[var(--home-bl)] p-6 text-white">
+            <div className="rounded-2xl bg-primary p-6 text-white">
               <h3 className="font-semibold text-white">
                 {waveEffect.waveWayTitle}
               </h3>

@@ -182,3 +182,153 @@
     transform: none !important;
   }
 }
+
+/* AI-agency homepage (owner design, 2026-12-21). Scoped so other pages keep the light theme. */
+.home-dark {
+  --home-bg: #0a1d3b;
+  --home-sf: #0e2548;
+  --home-sf2: #16346a;
+  --home-ln: rgba(255, 255, 255, 0.1);
+  --home-tx: #eef3fb;
+  --home-mu: #a9b8d2;
+  --home-bl: #4a93ff;
+  --home-cy: #00c2ff;
+  --home-amber: #ffb23e;
+  --home-green: #22c55e;
+  background: var(--home-bg);
+  color: var(--home-tx);
+}
+.home-dark :where(h1, h2, h3) {
+  color: var(--home-tx);
+}
+.home-dark a:focus-visible,
+.home-dark button:focus-visible,
+.home-dark input:focus-visible {
+  outline: 2px solid var(--home-cy);
+  outline-offset: 3px;
+}
+.home-range {
+  accent-color: var(--home-bl);
+}
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes home-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+@keyframes home-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes home-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes home-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes home-scene {
+  0% {
+    opacity: 0;
+  }
+  2%,
+  24% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes home-bar {
+  from {
+    height: 30%;
+  }
+  to {
+    height: 100%;
+  }
+}
+.home-float {
+  animation: home-float 6s ease-in-out infinite;
+}
+.home-float-slow {
+  animation: home-float 8s ease-in-out -3s infinite;
+}
+.home-pulse {
+  animation: home-pulse 1.6s ease-in-out infinite;
+}
+.home-wave {
+  animation: home-wave 22s linear infinite;
+}
+.home-in {
+  animation: home-in 0.4s both;
+}
+.home-fill {
+  animation: home-fill 3.2s linear both;
+}
+.home-scene {
+  opacity: 0;
+  animation: home-scene 16s infinite both;
+}
+.home-spin {
+  animation: home-spin 0.8s linear infinite;
+}
+.home-bar {
+  animation: home-bar 0.7s ease-in-out infinite alternate;
+}
+.home-progress {
+  animation: home-fill 16s linear infinite;
+}
+.home-paused .home-scene,
+.home-paused .home-progress,
+.home-paused .home-spin,
+.home-paused .home-bar,
+.home-paused .home-pulse,
+.home-paused .home-float,
+.home-paused .home-float-slow,
+.home-paused .home-wave {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-dark *,
+  .home-dark *::before,
+  .home-dark *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Show the first phone scene statically instead of an empty screen. */
+  .home-dark .home-scene:first-of-type {
+    opacity: 1;
+  }
+}

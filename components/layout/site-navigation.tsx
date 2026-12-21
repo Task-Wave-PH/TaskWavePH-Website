@@ -31,7 +31,7 @@ const homeSections = [
 
 const pages = [
   ["Home", "/"],
-  ["Services", "/areas-of-work"],
+  ["AI Services", "/areas-of-work"],
   ["How It Works", "/how-it-works"],
   ["Careers", "/careers"],
   ["About", "/about"],

@@ -112,7 +112,10 @@ test("policy pages, service footer links and workflow anchors preserve tracking"
     name: "Footer services navigation",
   });
   await expect(
-    services.getByRole("link", { name: "Digital Marketing", exact: true }),
+    services.getByRole("link", {
+      name: "AI Marketing and Content",
+      exact: true,
+    }),
   ).toHaveAttribute(
     "href",
     "/areas-of-work?source=policy-test#digital-marketing",
@@ -150,7 +153,7 @@ test("mobile footer groups open with the keyboard and preserve tracked destinati
   await toggle.focus();
   await page.keyboard.press("Enter");
   const link = services.getByRole("link", {
-    name: "Digital Marketing",
+    name: "AI Marketing and Content",
     exact: true,
   });
   await expect(link).toBeVisible();
@@ -167,6 +170,9 @@ test("mobile footer groups open with the keyboard and preserve tracked destinati
   await page.setViewportSize({ width: 1024, height: 900 });
   await expect(services.locator("summary")).toBeHidden();
   await expect(
-    services.getByRole("link", { name: "Digital Marketing", exact: true }),
+    services.getByRole("link", {
+      name: "AI Marketing and Content",
+      exact: true,
+    }),
   ).toBeVisible();
 });

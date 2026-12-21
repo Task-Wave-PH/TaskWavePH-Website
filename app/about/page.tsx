@@ -9,12 +9,20 @@ import {
 } from "@/features/applications/tracking";
 import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
-import { themes, companyLocation } from "@/lib/brand-content";
+import { GraduationCap, MapPin, ShieldCheck, Wrench } from "lucide-react";
+import { companyLocation } from "@/lib/brand-content";
+import {
+  footerTagline,
+  hero,
+  waveEffect,
+  wavemakers,
+} from "@/features/home/content";
+
+const cardIcons = [Wrench, GraduationCap, ShieldCheck];
 
 export const metadata = pageMetadata(
-  "About Our Philippine Outsourcing Agency",
-  "Meet TaskWavePH, a Philippine-based outsourcing and business support agency helping global businesses streamline operations and grow.",
+  "About Our AI-Powered Outsourcing Agency",
+  footerTagline,
   "/about",
 );
 export default async function Page({
@@ -28,21 +36,16 @@ export default async function Page({
       query={query}
       eyebrow={"TaskWavePH"}
       title={"Your partner in business progress."}
-      description={
-        "Discover TaskWavePH, a Philippine outsourcing agency connecting global businesses with skilled talent and efficient processes."
-      }
+      description={footerTagline}
     >
       <section className="grid items-center gap-8 lg:gap-12 lg:grid-cols-2">
         <div>
           <h2 className="text-2xl font-semibold">Who we are.</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            TaskWavePH is a Philippine-based outsourcing and business support
-            agency that helps global businesses streamline operations, reduce
-            costs, and scale faster.
+            {hero.body}
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            We deliver support, marketing, and web solutions through skilled
-            professionals and efficient processes.
+            {wavemakers.body}
           </p>
           <p className="mt-6 flex items-start gap-2 text-sm font-medium text-brand-navy">
             <MapPin
@@ -69,25 +72,39 @@ export default async function Page({
       </section>
       <section aria-labelledby="themes-title">
         <h2 id="themes-title" className="text-2xl font-semibold">
-          What guides our work
+          {wavemakers.title}
         </h2>
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
-          {themes.map(({ icon: Icon, title, description }) => (
-            <li key={title}>
-              <MotionReveal className="h-full">
-                <Card className="h-full py-0">
-                  <CardContent className="p-6">
-                    <Icon aria-hidden="true" className="size-7 text-primary" />
-                    <h3 className="mt-4 font-semibold">{title}</h3>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">
-                      {description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </MotionReveal>
-            </li>
-          ))}
+        <ul className="mt-6 grid gap-5 md:grid-cols-3">
+          {wavemakers.cards.map(({ title, text }, index) => {
+            const Icon = cardIcons[index];
+            return (
+              <li key={title}>
+                <MotionReveal className="h-full">
+                  <Card className="h-full py-0">
+                    <CardContent className="p-6">
+                      <Icon
+                        aria-hidden="true"
+                        className="size-7 text-primary"
+                      />
+                      <h3 className="mt-4 font-semibold">{title}</h3>
+                      <p className="mt-3 leading-relaxed text-muted-foreground">
+                        {text}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </MotionReveal>
+              </li>
+            );
+          })}
         </ul>
+        <figure className="mt-8 rounded-2xl border-l-4 border-brand-cyan bg-brand-navy px-6 py-8 text-white sm:px-10">
+          <blockquote className="text-xl font-semibold leading-snug sm:text-2xl">
+            “{waveEffect.quote}”
+          </blockquote>
+          <figcaption className="mt-4 text-sm text-white/85">
+            {waveEffect.quoteBy}
+          </figcaption>
+        </figure>
       </section>
       <section className="max-w-3xl">
         <p className="text-sm font-semibold text-primary">
@@ -97,10 +114,10 @@ export default async function Page({
           Local talent. A global outlook.
         </h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          From Dagupan City, Pangasinan, TaskWavePH connects Philippine talent
-          with the work businesses need to move forward. Our services span
-          customer support, digital marketing, web development, virtual
-          assistance, administration, and sales support.
+          From Dagupan City, Pangasinan, TaskWavePH builds AI teams for the work
+          businesses need to move forward. Our services span AI customer
+          support, marketing and content, web development, virtual assistants,
+          admin and business support, and lead generation and sales.
         </p>
         <p className="mt-4 leading-relaxed text-muted-foreground">
           Collaboration starts with understanding your priorities. We discuss

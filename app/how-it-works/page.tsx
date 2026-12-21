@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { TrackingQuery } from "@/features/applications/tracking";
 import { pageMetadata } from "@/lib/page-metadata";
-import { steps } from "@/lib/brand-content";
+import { hero, howItWorks } from "@/features/home/content";
 
 const details = [
   {
@@ -31,7 +31,7 @@ const details = [
     eyebrow: "Explore the fit together",
     heading: "Connect the needs with suitable support.",
     description:
-      "We can discuss how Filipino talent, communication, and organized processes could support your operations. The conversation helps define the work instead of assuming that the same service package fits every company.",
+      "We can discuss how AI agents, our Wavemakers, and organized processes could support your operations. The conversation helps define the work instead of assuming that the same service package fits every company.",
     checklist: [
       "The skills and responsibilities the work calls for",
       "How your team communicates and coordinates tasks",
@@ -57,8 +57,8 @@ const details = [
 ];
 
 export const metadata = pageMetadata(
-  "How Outsourcing Support Works",
-  "Share your business needs, discuss suitable outsourcing support, and agree on next steps with TaskWavePH.",
+  "How Your AI Team Works",
+  "Tell us the tasks that eat up your week. Our Wavemakers set up AI agents trained on your tools, and only the important calls land on your desk.",
   "/how-it-works",
 );
 export default async function Page({
@@ -71,14 +71,12 @@ export default async function Page({
     <ContentPage
       query={query}
       eyebrow="Working together"
-      title="Business support starts with a conversation."
-      description="Tell us what your team needs. Together, we can explore how TaskWavePH’s talent and services could support your operations."
+      title={howItWorks.title}
+      description={hero.note}
     >
       <section aria-labelledby="journey-title">
         <div className="mb-10 max-w-2xl">
-          <p className="text-sm font-semibold text-primary">
-            Outsource. Optimize. Grow.
-          </p>
+          <p className="text-sm font-semibold text-primary">How it works</p>
           <h2 id="journey-title" className="mt-3 text-3xl font-semibold">
             From your priorities to a shared plan.
           </h2>
@@ -91,9 +89,9 @@ export default async function Page({
           aria-label="Business collaboration workflow"
           className="grid gap-6 lg:grid-cols-3 lg:gap-8"
         >
-          {steps.map(({ title, description }, index) => (
+          {howItWorks.steps.map(({ title, text }, index) => (
             <li key={title} className="relative">
-              {index < steps.length - 1 && (
+              {index < howItWorks.steps.length - 1 && (
                 <>
                   <span
                     aria-hidden="true"
@@ -118,7 +116,7 @@ export default async function Page({
                 <div>
                   <h3 className="text-lg font-semibold">{title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">
-                    {description}
+                    {text}
                   </p>
                   <span className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary">
                     Explore this step{" "}
@@ -195,9 +193,8 @@ export default async function Page({
           Clear expectations. A stronger foundation.
         </h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-white/85">
-          Reliable teams, efficient processes, and scalable solutions are the
-          themes behind TaskWavePH’s work. The right support starts with a clear
-          conversation about what your business needs.
+          AI agents do the work, people make the calls. The right support starts
+          with a clear conversation about what your business needs.
         </p>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85">
           Submitting an enquiry starts that conversation. It does not create a

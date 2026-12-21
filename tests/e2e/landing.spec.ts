@@ -80,7 +80,7 @@ test("other pages keep the standard navigation and skip link", async ({
     page.getByRole("link", { name: "Skip to content" }),
   ).toBeFocused();
   for (const [label, path] of [
-    ["Services", "/areas-of-work"],
+    ["AI Services", "/areas-of-work"],
     ["How It Works", "/how-it-works"],
     ["Careers", "/careers"],
     ["About", "/about"],

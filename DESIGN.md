@@ -58,6 +58,20 @@ performance claims, certifications, named clients, employment benefits, or
 guarantees. Do not invent founding history, leadership biographies, office
 addresses, company size, client logos, or recruitment promises.
 
+### AI-agency positioning (owner-approved 2026-12-21)
+
+TaskWavePH now presents itself as an AI-powered agency: AI agents do repetitive
+work and Filipino "Wavemakers" build, train and check them. The owner supplied the
+homepage design ("TaskWavePH AI-powered website - Homepage.html"); its copy and
+claims are approved as written and live verbatim in `features/home/content.ts`
+(including the $400/agent/month starting price, the Rubelyn Aquino founder quote,
+the OneMiners sample-short demo, named agents and the performance claims). Do
+not extend those claims elsewhere without owner review. The homepage leads with
+**Pay for progress. Not repetitive work.** on a dark navy surface using the
+derived `taskwaveph-logo-on-dark.png`. Services, How It Works, About and the
+shared footer still use the earlier outsourcing copy until a follow-up project
+moves them.
+
 ### Audience and MVP relationship
 
 The company brand primarily addresses businesses seeking outsourcing and support.
@@ -106,7 +120,9 @@ capitalization and lettering intact.
 - Partnership line: **Your Partner in Outsourcing. Your Advantage in Growth.**
 
 Keep wording and order intact. Do not replace the primary tagline with a sticker
-slogan. Preserve text already embedded in logo files.
+slogan. Exception: the owner-approved AI-agency homepage leads with its own
+headline (see §2); the media-kit tagline remains in the logo artwork and on
+other pages. Preserve text already embedded in logo files.
 
 ### V1 guide — Voice and website guidance
 

@@ -8,7 +8,8 @@ test("campaign tracking survives multiple page hops and reaches the form", async
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`/?${query}&email=private@example.com`);
+  // The homepage uses section anchors; landing.spec covers its tracked links.
+  await page.goto(`/about?${query}&email=private@example.com`);
   for (const label of ["Services", "Careers", "How It Works", "About"]) {
     await page
       .getByRole("navigation", { name: "Main navigation" })

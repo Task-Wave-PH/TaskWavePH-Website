@@ -323,3 +323,20 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
 - Preserve existing DNS/email records, disable provider open/click tracking, and
   require explicit authorization before real mail, production enablement or DNS
   changes. See docs/BACKEND.md for configuration, quotas and cleanup behavior.
+
+## AI-agency homepage
+
+- On December 21, 2026 the owner repositioned TaskWavePH as an AI-powered agency
+  and supplied the homepage design. Its copy and claims are owner-approved as
+  written in `features/home/content.ts`; do not edit or extend them without owner
+  review. Spec: docs/superpowers/specs/2026-12-21-ai-agency-homepage-design.md.
+- The homepage is dark-only with a home header variant (section anchors plus
+  Careers). All business CTAs, including the savings calculator, link to the
+  tracked business enquiry form; never mailto links or calculator values in URLs.
+  The calculator runs client-side and stores or sends nothing.
+- Dark surfaces use `public/logo/taskwaveph-logo-on-dark.png`, derived from the
+  supplied on-black original by black-to-alpha conversion only.
+- New business enquiries offer the six homepage AI services; stored leads keep
+  their earlier service strings. Other public pages move to the new positioning
+  in a follow-up. The 3D WaveOffice follows in a separate PR with the static
+  floor view as its fallback.

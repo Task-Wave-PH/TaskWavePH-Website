@@ -338,5 +338,8 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   supplied on-black original by black-to-alpha conversion only.
 - New business enquiries offer the six homepage AI services; stored leads keep
   their earlier service strings. Other public pages move to the new positioning
-  in a follow-up. The 3D WaveOffice follows in a separate PR with the static
-  floor view as its fallback.
+  in a follow-up.
+- The 3D WaveOffice (three.js) loads client-side only when its section nears the
+  viewport. Reduced motion, missing WebGL, or a failed start keep the static floor
+  view. Wheel zoom requires Ctrl/Cmd so page scrolling is never trapped; rendering
+  pauses off screen and resources are disposed on unmount.

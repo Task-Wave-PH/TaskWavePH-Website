@@ -206,6 +206,8 @@ test("team members can be explored from the list and the office floor", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 850 });
+  // The floor view is the 3D fallback under reduced motion.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await dismissCookies(page);
   const team = page.locator("#office");
@@ -297,6 +299,8 @@ test.describe("final review fixes", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
+    // The floor view is the 3D fallback under reduced motion.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await dismissCookies(page);
     const team = page.locator("#office");

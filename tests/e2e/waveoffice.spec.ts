@@ -84,3 +84,53 @@ test("without WebGL the static floor view remains", async ({ page }) => {
   ).toBeVisible();
   await expect(office.locator("canvas")).toHaveCount(0);
 });
+
+test.describe("touch", () => {
+  test.use({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 },
+  });
+
+  test("a vertical swipe over the 3D office scrolls the page", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openOffice(page);
+    const canvas = page.getByRole("img", { name: canvasName });
+    await expect(canvas).toBeVisible({ timeout: 15_000 });
+    await canvas.scrollIntoViewIfNeeded();
+    const box = (await canvas.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const startY = box.y + box.height * 0.8;
+    const before = await page.evaluate(() => window.scrollY);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", y: number) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    await touch("touchStart", startY);
+    for (let step = 1; step <= 10; step++)
+      await touch("touchMove", startY - step * 25);
+    await touch("touchEnd", startY - 250);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(before + 100);
+  });
+});
+
+test("the 3D bubble is not re-announced to screen readers", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openOffice(page);
+  await expect(page.getByRole("img", { name: canvasName })).toBeVisible({
+    timeout: 15_000,
+  });
+  // Meet the team carries the same details; the moving bubble stays visual only.
+  await expect(page.getByTestId("office-bubble")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
+});

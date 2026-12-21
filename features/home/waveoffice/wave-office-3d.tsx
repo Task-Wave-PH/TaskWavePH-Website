@@ -64,18 +64,17 @@ export default function WaveOffice3D({
         ref={canvas}
         role="img"
         aria-label={waveOffice.canvasLabel}
-        className="block size-full cursor-grab touch-none rounded-2xl bg-[#0B1730]"
+        className="block size-full cursor-grab touch-pan-y rounded-2xl bg-[#0B1730]"
       />
       <div
         ref={bubble}
+        data-testid="office-bubble"
+        aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0"
         style={{ visibility: "hidden" }}
       >
         {selected ? (
-          <div
-            role="status"
-            className="absolute bottom-full left-0 mb-2.5 w-[230px] -translate-x-1/2 rounded-2xl bg-white p-3.5 text-left text-[13px] leading-snug text-[#0A1D3B] shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
-          >
+          <div className="absolute bottom-full left-0 mb-2.5 w-[230px] -translate-x-1/2 rounded-2xl bg-white p-3.5 text-left text-[13px] leading-snug text-[#0A1D3B] shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
             <p className="flex items-center gap-2 font-semibold">
               <span
                 aria-hidden="true"

@@ -341,5 +341,6 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   in a follow-up.
 - The 3D WaveOffice (three.js) loads client-side only when its section nears the
   viewport. Reduced motion, missing WebGL, or a failed start keep the static floor
-  view. Wheel zoom requires Ctrl/Cmd so page scrolling is never trapped; rendering
+  view. Wheel zoom requires Ctrl/Cmd and vertical touch swipes scroll the page, so
+  page scrolling is never trapped; rendering
   pauses off screen and resources are disposed on unmount.

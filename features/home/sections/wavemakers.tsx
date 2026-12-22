@@ -6,7 +6,7 @@ export function Wavemakers() {
     <section
       id="wavemakers"
       aria-labelledby="wavemakers-title"
-      className="relative pt-24 pb-32"
+      className="relative pt-24 pb-44"
     >
       <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
         <SectionHeading
@@ -63,7 +63,7 @@ export function Wavemakers() {
           </div>
         </div>
       </div>
-      <WaveDivider />
+      <WaveDivider next="surface" />
     </section>
   );
 }
@@ -73,7 +73,7 @@ export function HowItWorks() {
     <section
       id="how"
       aria-labelledby="how-title"
-      className="relative bg-[var(--home-sf)] pt-24 pb-32"
+      className="relative bg-[var(--home-sf)] pt-24 pb-44"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
@@ -98,7 +98,7 @@ export function HowItWorks() {
           ))}
         </ol>
       </div>
-      <WaveDivider />
+      <WaveDivider next="surface" />
     </section>
   );
 }

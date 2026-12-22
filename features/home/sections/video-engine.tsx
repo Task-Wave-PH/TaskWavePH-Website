@@ -7,7 +7,7 @@ export function VideoEngine() {
     <section
       id="video"
       aria-labelledby="video-title"
-      className="relative bg-[linear-gradient(180deg,#0E2548_0%,#0A1D3B_100%)] pt-24 pb-32"
+      className="relative bg-[linear-gradient(180deg,#0E2548_0%,#0A1D3B_100%)] pt-24 pb-44"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
@@ -34,7 +34,7 @@ export function VideoEngine() {
         </ul>
         <VideoPipeline />
       </div>
-      <WaveDivider />
+      <WaveDivider next="background" />
     </section>
   );
 }

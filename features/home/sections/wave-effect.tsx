@@ -23,7 +23,7 @@ export function WaveEffect() {
     <>
       <section
         aria-labelledby="wave-effect-title"
-        className="relative bg-[var(--home-sf)] pt-24 pb-32"
+        className="relative bg-[var(--home-sf)] pt-24 pb-44"
       >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <SectionHeading
@@ -91,11 +91,11 @@ export function WaveEffect() {
             </figcaption>
           </figure>
         </div>
-        <WaveDivider />
+        <WaveDivider next="background" />
       </section>
       <section
         aria-labelledby="benefits-title"
-        className="relative pt-24 pb-32"
+        className="relative pt-24 pb-44"
       >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <SectionHeading id="benefits-title" title={benefits.title} />
@@ -120,7 +120,7 @@ export function WaveEffect() {
             })}
           </ul>
         </div>
-        <WaveDivider />
+        <WaveDivider next="surface" />
       </section>
     </>
   );

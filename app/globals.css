@@ -277,7 +277,26 @@
     height: 100%;
   }
 }
-/* Decorative loops stop within five seconds (WCAG 2.2.2); the video demo has its own pause control. */
+@keyframes home-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Owner-designed drift; WaveMotionToggle pauses it (WCAG 2.2.2). */
+.home-wave {
+  animation: home-wave 22s linear infinite;
+}
+.home-wave-line {
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+.home-wave-mid {
+  animation-duration: 46s;
+}
+.home-dark:has([data-waves-paused="true"]) .home-wave {
+  animation-play-state: paused;
+}
+/* Other decorative loops stop within five seconds; the video demo has its own pause control. */
 .home-float {
   animation: home-float 2.4s ease-in-out 2;
 }

@@ -24,7 +24,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="relative bg-[var(--home-sf)] pt-24 pb-32"
+      className="relative bg-[var(--home-sf)] pt-24 pb-44"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
@@ -55,7 +55,7 @@ export function Services() {
           })}
         </ul>
       </div>
-      <WaveDivider />
+      <WaveDivider next="surface" />
     </section>
   );
 }

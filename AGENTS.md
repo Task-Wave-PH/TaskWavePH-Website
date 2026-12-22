@@ -343,6 +343,8 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   guidance, on the existing light layout. Add no new claims there. Services keep their original section anchors so shared links
   still resolve. The How It Works enquiry walkthrough is separate website guidance;
   do not pair it with the owner's three delivery steps.
+- Homepage sections are joined by the owner's drifting waves. Keep them moving,
+  with the pause button and stillness under reduced motion that WCAG 2.2.2 needs.
 - The 3D WaveOffice (three.js) loads client-side only when its section nears the
   viewport. Reduced motion, missing WebGL, or a failed start keep the static floor
   view. Wheel zoom requires Ctrl/Cmd and vertical touch swipes scroll the page, so

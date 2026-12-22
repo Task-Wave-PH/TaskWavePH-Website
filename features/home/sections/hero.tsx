@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { hero, heroFeed, pillars } from "../content";
 import { WaveDivider } from "./section-heading";
+import { WaveMotionToggle } from "./wave-motion-toggle";
 
 export function Hero({ enquiryHref }: { enquiryHref: string }) {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden pb-24"
+      className="relative isolate overflow-hidden pb-40"
     >
       <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-5 pt-12 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
         <div>
@@ -115,7 +116,8 @@ export function Hero({ enquiryHref }: { enquiryHref: string }) {
           </li>
         ))}
       </ol>
-      <WaveDivider />
+      <WaveDivider next="surface" />
+      <WaveMotionToggle />
     </section>
   );
 }

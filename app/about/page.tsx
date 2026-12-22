@@ -97,7 +97,7 @@ export default async function Page({
             );
           })}
         </ul>
-        <figure className="mt-8 rounded-2xl border-l-4 border-brand-cyan bg-brand-navy px-6 py-8 text-white sm:px-10">
+        <figure className="mt-8 rounded-2xl bg-brand-navy px-6 py-8 text-white sm:px-10">
           <blockquote className="text-xl font-semibold leading-snug sm:text-2xl">
             “{waveEffect.quote}”
           </blockquote>

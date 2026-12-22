@@ -48,7 +48,7 @@ export function Footer({ query = {} }: { query?: TrackingQuery }) {
             aria-label="TaskWavePH home"
             className="inline-block rounded-sm"
           >
-            <BrandLogo />
+            <BrandLogo surface="dark" />
           </Link>
           <p className="text-lg font-semibold text-brand-navy">
             Outsource. Optimize. Grow.

@@ -340,11 +340,15 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   their earlier service strings.
 - Services, How It Works, About, the footer, navigation ("AI Services") and the
   Organization description reuse the owner's homepage copy alongside neutral
-  guidance, on the existing light layout. Add no new claims there. Services keep their original section anchors so shared links
+  guidance. Add no new claims there. Services keep their original section anchors so shared links
   still resolve. The How It Works enquiry walkthrough is separate website guidance;
   do not pair it with the owner's three delivery steps.
-- Homepage sections are joined by the owner's drifting waves. Keep them moving,
-  with the pause button and stillness under reduced motion that WCAG 2.2.2 needs.
+- The owner's drifting waves join homepage sections and close other page headers.
+  They move continuously without a pause button (requested December 22, 2026) and
+  stay still under reduced motion.
+- All public pages use the dark homepage palette through `data-site-theme="dark"`
+  on the public header and 404 page; admin stays light. Keep illustrations and
+  dark-T artwork on light tiles.
 - The 3D WaveOffice (three.js) loads client-side only when its section nears the
   viewport. Reduced motion, missing WebGL, or a failed start keep the static floor
   view. Wheel zoom requires Ctrl/Cmd and vertical touch swipes scroll the page, so

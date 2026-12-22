@@ -327,6 +327,7 @@ test.describe("final review fixes", () => {
     await dismissCookies(page);
     const video = page.locator("#video");
     await video.getByRole("button", { name: "Pause the demo" }).click();
+    // The 3D office may start here and block the page under software rendering.
     const running = () =>
       page.evaluate(() =>
         document
@@ -336,7 +337,7 @@ test.describe("final review fixes", () => {
               ?.target as Element | null;
             return (
               !!target?.closest(".home-dark") &&
-              // The section waves have their own control, tested below.
+              // The section waves drift continuously by design.
               !target.closest(".home-waves") &&
               animation.playState === "running" &&
               animation.effect?.getComputedTiming().iterations === Infinity
@@ -348,9 +349,9 @@ test.describe("final review fixes", () => {
               .slice(0, 40),
           ),
       );
-    await expect.poll(running).toEqual([]);
+    await expect.poll(running, { timeout: 15_000 }).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect.poll(running).toEqual([]);
+    await expect.poll(running, { timeout: 15_000 }).toEqual([]);
   });
 
   test("the auto-playing pipeline does not announce every step", async ({
@@ -484,42 +485,22 @@ test("the calculator announces one short summary, not the whole panel", async ({
   );
 });
 
-test("section waves move and can be paused", async ({ page }) => {
+test("section waves keep moving", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await dismissCookies(page);
+  await expect(page.locator(".home-wave")).toHaveCount(27);
   const wave = page.locator("#top .home-wave").last();
   const position = () =>
     wave.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).e);
   const start = await position();
   await expect.poll(position).not.toBe(start);
-  await page.getByRole("button", { name: "Pause moving waves" }).click();
-  const play = page.getByRole("button", { name: "Play moving waves" });
-  await expect(play).toBeVisible();
-  const states = await page
-    .locator(".home-wave")
-    .evaluateAll((nodes) =>
-      nodes.map((node) => getComputedStyle(node).animationPlayState),
-    );
-  expect(states.length).toBeGreaterThanOrEqual(27);
-  expect(new Set(states)).toEqual(new Set(["paused"]));
-  const paused = await position();
-  await page.waitForTimeout(500);
-  expect(await position()).toBe(paused);
-  await play.click();
-  await expect.poll(position).not.toBe(paused);
 });
 
-test("reduced motion keeps the waves still and hides their control", async ({
-  page,
-}) => {
+test("reduced motion keeps the waves still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator("#top .home-wave").last()).toHaveCSS(
     "animation-name",
     "none",
-  );
-  await expect(page.getByRole("button", { name: /moving waves/ })).toHaveCount(
-    0,
   );
 });

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { hero, heroFeed, pillars } from "../content";
 import { WaveDivider } from "./section-heading";
-import { WaveMotionToggle } from "./wave-motion-toggle";
 
 export function Hero({ enquiryHref }: { enquiryHref: string }) {
   return (
@@ -117,7 +116,6 @@ export function Hero({ enquiryHref }: { enquiryHref: string }) {
         ))}
       </ol>
       <WaveDivider next="surface" />
-      <WaveMotionToggle />
     </section>
   );
 }

@@ -122,7 +122,7 @@ export default async function Page({
             </Link>
           </div>
         </div>
-        <MotionReveal className="flex h-[280px] items-center justify-center rounded-3xl bg-secondary p-5 sm:h-auto sm:p-6">
+        <MotionReveal className="flex h-[280px] items-center justify-center rounded-3xl bg-[#f2f4f7] p-5 sm:h-auto sm:p-6">
           <Image
             src="/images/careers-opportunities.webp"
             alt=""

@@ -34,7 +34,7 @@ export function TurnstileChallenge({
       id.current = window.turnstile.render(node.current, {
         sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
         action: "submission",
-        theme: "light",
+        theme: "dark",
         size: size.current,
         callback: (token: string) => {
           onToken(token);

@@ -17,6 +17,10 @@
 
   --font-sans: var(--font-poppins), Arial, Helvetica, sans-serif;
   --font-mono: ui-monospace, monospace;
+  /* Text-only variants: public dark pages need lighter blue and navy text, while
+     bg-primary and bg-brand-navy keep the brand colours. */
+  --text-color-primary: var(--primary-text);
+  --text-color-brand-navy: var(--heading);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -79,6 +83,44 @@
   --input: #b8c4d4;
   --ring: #0d6efd;
   --radius: 0.625rem;
+  --primary-text: var(--primary);
+  --heading: var(--brand-navy);
+  --home-bg: #0a1d3b;
+  --home-sf: #0e2548;
+  --home-sf2: #16346a;
+  --home-ln: rgba(255, 255, 255, 0.1);
+  --home-tx: #eef3fb;
+  --home-mu: #a9b8d2;
+  --home-bl: #4a93ff;
+  --home-cy: #00c2ff;
+  --home-amber: #ffb23e;
+  --home-green: #22c55e;
+}
+
+/*
+ * Public pages use the owner's dark homepage palette. The header (or 404 page)
+ * opts in, so menus and dialogs rendered outside main match too. Admin stays light.
+ */
+:root:has([data-site-theme="dark"]) {
+  color-scheme: dark;
+  --background: var(--home-bg);
+  --foreground: var(--home-tx);
+  --heading: var(--home-tx);
+  --primary-text: #6aa8ff;
+  --card: var(--home-sf);
+  --card-foreground: var(--home-tx);
+  --popover: var(--home-sf);
+  --popover-foreground: var(--home-tx);
+  --secondary: var(--home-sf);
+  --secondary-foreground: var(--home-tx);
+  --muted: var(--home-sf2);
+  --muted-foreground: var(--home-mu);
+  --accent: var(--home-sf2);
+  --accent-foreground: var(--home-tx);
+  --destructive: #ff9b94;
+  --border: rgba(255, 255, 255, 0.14);
+  --input: #6480ad;
+  --ring: var(--home-cy);
 }
 
 @layer base {
@@ -91,7 +133,7 @@
   h1,
   h2,
   h3 {
-    color: var(--brand-navy);
+    color: var(--heading);
   }
   html {
     scroll-behavior: smooth;
@@ -183,18 +225,8 @@
   }
 }
 
-/* AI-agency homepage (owner design, 2026-12-21). Scoped so other pages keep the light theme. */
+/* AI-agency homepage (owner design, 2026-12-21). Homepage-only details; the palette is shared above. */
 .home-dark {
-  --home-bg: #0a1d3b;
-  --home-sf: #0e2548;
-  --home-sf2: #16346a;
-  --home-ln: rgba(255, 255, 255, 0.1);
-  --home-tx: #eef3fb;
-  --home-mu: #a9b8d2;
-  --home-bl: #4a93ff;
-  --home-cy: #00c2ff;
-  --home-amber: #ffb23e;
-  --home-green: #22c55e;
   background: var(--home-bg);
   color: var(--home-tx);
 }
@@ -282,7 +314,7 @@
     transform: translateX(-50%);
   }
 }
-/* Owner-designed drift; WaveMotionToggle pauses it (WCAG 2.2.2). */
+/* Owner-designed continuous drift; still under reduced motion. */
 .home-wave {
   animation: home-wave 22s linear infinite;
 }
@@ -292,9 +324,6 @@
 }
 .home-wave-mid {
   animation-duration: 46s;
-}
-.home-dark:has([data-waves-paused="true"]) .home-wave {
-  animation-play-state: paused;
 }
 /* Other decorative loops stop within five seconds; the video demo has its own pause control. */
 .home-float {
@@ -342,6 +371,9 @@
     transition: none !important;
   }
   /* Show the first phone scene statically instead of an empty screen. */
+  .home-wave {
+    animation: none !important;
+  }
   .home-dark .home-scene:first-of-type {
     opacity: 1;
   }

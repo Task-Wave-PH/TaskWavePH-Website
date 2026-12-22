@@ -9,6 +9,7 @@ export default function NotFound() {
   return (
     <StatusPage
       kind="not-found"
+      dark
       title="Let’s get you back on track."
       description="The page you’re looking for may have moved, or the link may be incorrect. Explore TaskWavePH from our homepage."
       homeHref={home}

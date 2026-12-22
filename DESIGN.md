@@ -69,7 +69,8 @@ the OneMiners sample-short demo, named agents and the performance claims). Do
 not add or strengthen claims without owner review. The homepage leads with
 **Pay for progress. Not repetitive work.** on a dark navy surface using the
 derived `taskwaveph-logo-on-dark.png`. Services, How It Works, About and the
-shared footer reuse that approved copy on their existing light layouts; service
+shared footer reuse that approved copy. Since December 22, 2026 every public page
+uses the dark homepage palette; admin stays light. Service
 sections keep their original anchors (`#customer-support` and so on). Spec:
 `docs/superpowers/specs/2026-12-21-ai-agency-pages-design.md`.
 
@@ -412,8 +413,8 @@ UI support tokens include dark blue `#0759CB` for accessible button hover states
 muted text `#526176`, pale surfaces `#EFF4FF` / `#EFF7FF`, and the existing form
 error color `#B42318`. These are implementation colors, not additions to the five
 media-kit swatches. Blue buttons use full-opacity white text, including on hover.
-Motion uses subtle public marketing reveals and interaction feedback with reduced-motion support. No dark
-mode or new animation dependency is introduced.
+Motion uses subtle public marketing reveals and interaction feedback with reduced-motion support. Public
+pages use one fixed dark palette rather than a light/dark switch.
 
 ### Component guidance
 
@@ -511,7 +512,7 @@ and back links have their own 44px target without stretching across the screen.
 
 ## Trust pages, footer, and client workflow
 
-Privacy and Website Terms use a shared light policy layout with section navigation,
+Privacy and Website Terms use a shared policy layout in the public dark palette with section navigation,
 an update date, and readable content. The footer keeps the original color logo on
 white, the approved tagline, and grouped company, service, and policy links. Cookie
 information uses shadcn Sheet and Buttons; it is an informational notice, not

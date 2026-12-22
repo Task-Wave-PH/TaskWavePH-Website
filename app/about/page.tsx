@@ -55,7 +55,7 @@ export default async function Page({
             <span>{companyLocation}</span>
           </p>
         </div>
-        <figure className="rounded-2xl bg-secondary p-5 sm:p-8">
+        <figure className="rounded-2xl bg-[#f2f4f7] p-5 sm:p-8">
           <div className="relative mx-auto aspect-[2/1] max-w-[390px] overflow-hidden">
             <Image
               src="/logo/taskwaveph-symbol.png"
@@ -65,7 +65,7 @@ export default async function Page({
               className="object-cover object-center"
             />
           </div>
-          <figcaption className="mt-4 text-center font-medium text-brand-navy">
+          <figcaption className="mt-4 text-center font-medium text-[#0a1d3b]">
             Outsource. Optimize. Grow.
           </figcaption>
         </figure>
@@ -97,7 +97,7 @@ export default async function Page({
             );
           })}
         </ul>
-        <figure className="mt-8 rounded-2xl bg-brand-navy px-6 py-8 text-white sm:px-10">
+        <figure className="mt-8 rounded-2xl bg-[var(--home-sf2)] px-6 py-8 text-white sm:px-10">
           <blockquote className="text-xl font-semibold leading-snug sm:text-2xl">
             “{waveEffect.quote}”
           </blockquote>

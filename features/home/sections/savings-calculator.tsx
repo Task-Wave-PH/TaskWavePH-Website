@@ -45,6 +45,11 @@ const fields: {
 export function SavingsCalculator({ enquiryHref }: { enquiryHref: string }) {
   const [input, setInput] = useState<CalculatorInput>(CALCULATOR_DEFAULTS);
   const result = calculateSavings(input);
+  const summary = [
+    `${copy.nowLabel}: $${fmt(result.now)}.`,
+    `${copy.newLabel}: $${fmt(result.next)}.`,
+    result.saves ? `${copy.saveLabel}: $${fmt(result.yearly)}.` : copy.noSave,
+  ].join(" ");
   return (
     <section
       id="contact"
@@ -73,6 +78,7 @@ export function SavingsCalculator({ enquiryHref }: { enquiryHref: string }) {
                     </label>
                     <output
                       htmlFor={id}
+                      aria-live="off"
                       className="text-lg font-bold text-[var(--home-bl)]"
                     >
                       {field.display(value)}
@@ -108,10 +114,10 @@ export function SavingsCalculator({ enquiryHref }: { enquiryHref: string }) {
             })}
           </div>
 
-          <div
-            aria-live="polite"
-            className="space-y-4 border-t border-[var(--home-ln)] p-5 sm:p-8 lg:border-t-0 lg:border-l"
-          >
+          <div className="space-y-4 border-t border-[var(--home-ln)] p-5 sm:p-8 lg:border-t-0 lg:border-l">
+            <p aria-live="polite" className="sr-only">
+              {summary}
+            </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-[var(--home-ln)] bg-[var(--home-sf)] p-4">
                 <p className="text-xs font-semibold tracking-wide text-[var(--home-mu)]">

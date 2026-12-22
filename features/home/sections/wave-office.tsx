@@ -22,7 +22,9 @@ const WaveOffice3D = dynamic(() => import("../waveoffice/wave-office-3d"), {
 function supportsWebGL() {
   try {
     const probe = document.createElement("canvas");
-    return !!(probe.getContext("webgl2") ?? probe.getContext("webgl"));
+    const context = probe.getContext("webgl2") ?? probe.getContext("webgl");
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!context;
   } catch {
     return false;
   }

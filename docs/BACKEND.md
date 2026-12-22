@@ -814,6 +814,9 @@ the explicitly intended deployment (production requires separate authorization):
 npx convex run jobSlugs:backfill '{"cursor":null}'
 ```
 
+For production, an authorized person can instead start the manual **Convex job
+links** GitHub workflow from `main`; it uses the `convex-production` key.
+
 This internal migration scans 50 jobs per transaction and schedules the next page.
 It is repeatable and preserves job revisions and metrics. It only migrates
 currently Published jobs or jobs with a recorded publishedAt. Never-published

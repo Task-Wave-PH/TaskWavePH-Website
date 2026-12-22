@@ -1,0 +1,66 @@
+name: Convex deploy
+
+# Vercel deploys the website from main on its own; this deploys the matching backend.
+# Never add a pull_request trigger: this repository is public and these jobs hold
+# deploy keys. Keys live in the GitHub environments named below.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Convex deployment to update
+        type: choice
+        options: [development, production]
+        default: development
+
+permissions:
+  contents: read
+
+concurrency:
+  group: convex-${{ inputs.target || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.target || 'production' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: convex-${{ inputs.target || 'production' }}
+    env:
+      TARGET: ${{ inputs.target || 'production' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      # Install scripts run without access to the deploy key.
+      - run: npm ci
+      - name: Check that the key belongs to the target
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+        run: |
+          case "$TARGET" in
+            production) expected="prod:fabulous-crane-816|" ;;
+            development) expected="dev:exuberant-lapwing-339|" ;;
+          esac
+          if [ -z "$CONVEX_DEPLOY_KEY" ]; then
+            echo "::error::Add CONVEX_DEPLOY_KEY to the convex-$TARGET environment."
+            exit 1
+          fi
+          if [ "${CONVEX_DEPLOY_KEY#"$expected"}" = "$CONVEX_DEPLOY_KEY" ]; then
+            echo "::error::This key is not for the $TARGET deployment."
+            exit 1
+          fi
+      - name: Deploy
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+        run: |
+          if [ "$TARGET" = production ]; then
+            npx convex deploy --typecheck enable
+          else
+            npx convex dev --once --typecheck enable
+          fi

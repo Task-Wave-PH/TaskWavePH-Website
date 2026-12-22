@@ -118,6 +118,18 @@ npx convex run --prod provision:setStaff '{"subject":"user_REPLACE_ME","active":
 Clerk login alone does not authorize staff. Development Owner approval does not
 carry over. Do not open unrestricted signup to bootstrap an Owner.
 
+### Automatic backend deployment
+
+After initial setup, `.github/workflows/convex-deploy.yml` deploys Convex production
+on every push to `main`, alongside Vercel's website deployment. It can also be run
+manually for `development` or, from `main` only, `production`. Each target reads
+`CONVEX_DEPLOY_KEY` from its own GitHub environment, `convex-development` or
+`convex-production`, and refuses a key for a different deployment. Never expose
+these keys to pull request workflows; the repository is public.
+
+The two deployments run independently. If the Convex job fails after a merge, the
+website may be ahead of its backend: rerun the job or roll back in Vercel promptly.
+
 ## 4. Acceptance checks and collection activation
 
 - On the admin domain, signed-out requests reach sign-in. The verified Owner can

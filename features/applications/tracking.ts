@@ -35,6 +35,16 @@ export function getTrackedHref(pathname: string, query: TrackingQuery): string {
   return params.size ? `${pathname}?${params.toString()}` : pathname;
 }
 
+/** Enquiry link that preselects one published service; never carries form values. */
+export function getServiceEnquiryHref(
+  service: string,
+  query: TrackingQuery,
+): string {
+  const href = getTrackedHref("/business-enquiry", query);
+  const params = new URLSearchParams({ service });
+  return `${href}${href.includes("?") ? "&" : "?"}${params.toString()}`;
+}
+
 export function getApplyHref(query: TrackingQuery): string {
   return getTrackedHref("/apply", query);
 }

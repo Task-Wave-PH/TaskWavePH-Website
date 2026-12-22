@@ -6,7 +6,7 @@ import { ContentPage } from "@/components/layout/content-page";
 import { Separator } from "@/components/ui/separator";
 import { buttonVariants } from "@/components/ui/button";
 import {
-  getTrackedHref,
+  getServiceEnquiryHref,
   type TrackingQuery,
 } from "@/features/applications/tracking";
 import { serviceDetails } from "@/features/service-content";
@@ -82,7 +82,7 @@ export default async function Page({
                   {text}
                 </p>
                 <Link
-                  href={getTrackedHref("/business-enquiry", query)}
+                  href={getServiceEnquiryHref(title, query)}
                   className={buttonVariants({
                     variant: "link",
                     className: "mt-6 min-h-11 h-auto whitespace-normal px-0",

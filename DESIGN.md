@@ -665,8 +665,8 @@ Public page titles describe each page's topic; marketing copy addresses business
 clients and recruitment pages address applicants. Keep the official homepage
 headline unchanged. See [docs/SEO.md](docs/SEO.md) for page topics and indexing rules.
 
-Use the static 1200 × 630 white social card with the original transparent logo,
-Poppins, navy and blue, and the official “Outsource. Optimize. Grow.” tagline.
+Use the static 1200 × 630 dark social card with the approved on-dark logo, Poppins,
+the homepage palette, and the owner's homepage headline and agency tagline.
 Regenerate with `node scripts/generate-share-image.mjs`; no generated substitute
 logo or invented company facts. Homepage structured data identifies TaskWavePH
 and the website using the confirmed city only.

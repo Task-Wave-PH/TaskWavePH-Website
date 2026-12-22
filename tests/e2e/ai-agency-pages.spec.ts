@@ -42,7 +42,10 @@ test.describe("AI-agency positioning beyond the homepage", () => {
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Discuss AI Customer Support" }),
-    ).toHaveAttribute("href", "/business-enquiry?source=pages-test");
+    ).toHaveAttribute(
+      "href",
+      "/business-enquiry?source=pages-test&service=AI+Customer+Support",
+    );
     await expect(
       page.getByRole("heading", {
         name: "A clear line between what AI does and what you do.",

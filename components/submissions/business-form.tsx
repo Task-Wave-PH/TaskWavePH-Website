@@ -17,8 +17,10 @@ import Link from "next/link";
 export function BusinessForm({
   tracking,
   enabled,
+  initialService,
 }: {
   tracking: ApplicationTracking;
+  initialService?: (typeof services)[number];
   enabled: boolean;
 }) {
   const [preview, setPreview] = useState(false);
@@ -41,7 +43,7 @@ export function BusinessForm({
         phone: "",
         companyWebsite: "",
         message: "",
-        services: [],
+        services: initialService ? [initialService] : [],
         privacyConsent: false,
         website: "",
         ...tracking,
@@ -215,9 +217,13 @@ export function BusinessForm({
       )}
       <Link
         href={getTrackedHref("/privacy", tracking)}
+        // A new tab keeps the entries typed into this form.
+        target="_blank"
+        rel="noopener"
         className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
       >
         Read the privacy notice
+        <span className="sr-only"> (opens in a new tab)</span>
       </Link>
       <div
         className="absolute -left-[10000px] h-px w-px overflow-hidden"

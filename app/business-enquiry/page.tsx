@@ -5,6 +5,7 @@ import {
   getTracking,
   type TrackingQuery,
 } from "@/features/applications/tracking";
+import { services } from "@/features/leads/schema";
 import { submissionsEnabled } from "@/lib/submission-env";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -41,6 +42,7 @@ export default async function Page({
           <BusinessForm
             tracking={getTracking(query, "/business-enquiry")}
             enabled={enabled}
+            initialService={services.find((name) => name === query.service)}
           />
         </CardContent>
       </Card>

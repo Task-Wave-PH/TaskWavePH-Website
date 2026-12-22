@@ -343,6 +343,10 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   guidance. Add no new claims there. Services keep their original section anchors so shared links
   still resolve. The How It Works enquiry walkthrough is separate website guidance;
   do not pair it with the owner's three delivery steps.
+- Services links to `/business-enquiry?service={title}` preselect one published
+  service. Match it against the shared list and ignore anything else; it is not
+  tracking and must never carry form values. Links inside public forms open in a
+  new tab so typed entries are kept.
 - The owner's drifting waves join homepage sections and close other page headers.
   They move continuously without a pause button (requested December 22, 2026) and
   stay still under reduced motion.

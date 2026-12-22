@@ -58,7 +58,7 @@ export default async function Page({
             <MotionReveal className="grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-16">
               <div
                 className={cn(
-                  "relative isolate flex h-[260px] items-center sm:h-auto sm:aspect-square justify-center overflow-hidden rounded-[32px] bg-secondary p-4 sm:p-6",
+                  "relative isolate flex h-[260px] items-center sm:h-auto sm:aspect-square justify-center overflow-hidden rounded-[32px] bg-[#f2f4f7] p-4 sm:p-6",
                   index % 2 === 1 && "lg:order-2",
                 )}
               >

@@ -327,6 +327,7 @@ test.describe("final review fixes", () => {
     await dismissCookies(page);
     const video = page.locator("#video");
     await video.getByRole("button", { name: "Pause the demo" }).click();
+    // The 3D office may start here and block the page under software rendering.
     const running = () =>
       page.evaluate(() =>
         document
@@ -336,6 +337,8 @@ test.describe("final review fixes", () => {
               ?.target as Element | null;
             return (
               !!target?.closest(".home-dark") &&
+              // The section waves drift continuously by design.
+              !target.closest(".home-waves") &&
               animation.playState === "running" &&
               animation.effect?.getComputedTiming().iterations === Infinity
             );
@@ -346,9 +349,9 @@ test.describe("final review fixes", () => {
               .slice(0, 40),
           ),
       );
-    await expect.poll(running).toEqual([]);
+    await expect.poll(running, { timeout: 15_000 }).toEqual([]);
     await page.evaluate(() => window.scrollTo(0, 0));
-    await expect.poll(running).toEqual([]);
+    await expect.poll(running, { timeout: 15_000 }).toEqual([]);
   });
 
   test("the auto-playing pipeline does not announce every step", async ({
@@ -479,5 +482,25 @@ test("the calculator announces one short summary, not the whole panel", async ({
   await expect(calculator.locator('[aria-live="polite"]')).toHaveCount(1);
   await expect(calculator.locator('[aria-live="polite"]')).toHaveText(
     "YOU PAY NOW: $7,833. WITH TASKWAVEPH: $5,133. YOU COULD SAVE EACH YEAR: $32,400.",
+  );
+});
+
+test("section waves keep moving", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator(".home-wave")).toHaveCount(27);
+  const wave = page.locator("#top .home-wave").last();
+  const position = () =>
+    wave.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).e);
+  const start = await position();
+  await expect.poll(position).not.toBe(start);
+});
+
+test("reduced motion keeps the waves still", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("#top .home-wave").last()).toHaveCSS(
+    "animation-name",
+    "none",
   );
 });

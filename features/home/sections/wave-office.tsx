@@ -74,7 +74,7 @@ export function WaveOffice() {
     <section
       id="waveoffice"
       aria-labelledby="waveoffice-title"
-      className="relative pt-24 pb-32"
+      className="relative pt-24 pb-44"
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
@@ -105,7 +105,7 @@ export function WaveOffice() {
           )}
         </div>
       </div>
-      <WaveDivider />
+      <WaveDivider next="surface" />
     </section>
   );
 }

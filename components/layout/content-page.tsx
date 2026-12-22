@@ -5,6 +5,7 @@ import { MotionReveal } from "./motion-reveal";
 import { Footer } from "./footer";
 import { BusinessLink } from "./business-link";
 import { ApplyLink } from "./apply-link";
+import { WaveDivider } from "@/features/home/sections/section-heading";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   getApplyHref,
@@ -33,7 +34,7 @@ export function ContentPage({
     <>
       <Header query={query} audience={audience} />
       <main id="main-content">
-        <section className="bg-secondary">
+        <section className="relative overflow-hidden bg-secondary pb-24">
           <MotionReveal className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8 sm:py-16 lg:py-20">
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               {eyebrow}
@@ -45,6 +46,7 @@ export function ContentPage({
               {description}
             </p>
           </MotionReveal>
+          <WaveDivider next="background" />
         </section>
         <div className="mx-auto max-w-[1180px] space-y-10 px-5 py-10 sm:space-y-16 sm:px-8 sm:py-16 lg:space-y-20 lg:py-20">
           {children}

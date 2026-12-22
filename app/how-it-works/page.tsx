@@ -188,7 +188,7 @@ export default async function Page({
           ),
         )}
       </section>
-      <section className="rounded-2xl border-l-4 border-brand-cyan bg-brand-navy px-6 py-8 text-white sm:px-10">
+      <section className="rounded-2xl bg-[var(--home-sf2)] px-6 py-8 text-white sm:px-10">
         <h2 className="text-2xl font-semibold text-white">
           Clear expectations. A stronger foundation.
         </h2>

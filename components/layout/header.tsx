@@ -24,12 +24,8 @@ export function Header({
 }) {
   return (
     <header
-      className={cn(
-        "sticky top-0 z-30 border-b",
-        variant === "home"
-          ? "border-white/10 bg-[rgba(10,29,59,0.94)] backdrop-blur-md"
-          : "border-border bg-background",
-      )}
+      data-site-theme="dark"
+      className="sticky top-0 z-30 border-b border-white/10 bg-[rgba(10,29,59,0.94)] backdrop-blur-md"
     >
       <nav
         aria-label="Main navigation"
@@ -42,7 +38,7 @@ export function Header({
         >
           <BrandLogo
             eager
-            surface={variant === "home" ? "dark" : "light"}
+            surface="dark"
             className={
               variant === "home" ? "lg:w-[170px] xl:w-[210px]" : undefined
             }

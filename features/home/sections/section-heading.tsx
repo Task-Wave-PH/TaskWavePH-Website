@@ -43,32 +43,54 @@ export function SectionHeading({
   );
 }
 
-/** One coordinated wave divider per section boundary (decorative). */
-export function WaveDivider({ flip = false }: { flip?: boolean }) {
+const waveLayers = [
+  {
+    className: "home-wave-line h-[110px] opacity-45",
+    path: "M0 55C240 5 480 105 720 55S1200 5 1440 55",
+  },
+  {
+    className: "home-wave-mid h-[110px] opacity-[0.22]",
+    path: "M0 70C180 20 360 20 540 60S900 110 1080 70S1350 20 1440 70V120H0Z",
+  },
+  {
+    className: "home-wave-front h-[100px]",
+    path: "M0 80C240 30 480 120 720 80S1200 30 1440 80V120H0Z",
+  },
+];
+
+/**
+ * The owner's drifting waves (decorative). The solid front wave takes the colour
+ * of the section below, so one section flows into the next.
+ */
+export function WaveDivider({ next }: { next: "background" | "surface" }) {
+  const fills = [
+    "none",
+    "var(--home-bl)",
+    next === "surface" ? "var(--home-sf)" : "var(--home-bg)",
+  ];
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-x-0 bottom-0 h-16 overflow-hidden",
-        flip && "rotate-180",
-      )}
+      className="home-waves pointer-events-none absolute inset-x-0 -bottom-px h-[120px] overflow-hidden"
     >
-      <svg
-        className="h-full w-[200%]"
-        viewBox="0 0 2880 64"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M0 32 Q360 0 720 32 T1440 32 T2160 32 T2880 32 V64 H0Z"
-          fill="rgba(74,147,255,0.14)"
-        />
-        <path
-          d="M0 40 Q360 12 720 40 T1440 40 T2160 40 T2880 40"
-          fill="none"
-          stroke="rgba(0,194,255,0.35)"
-          strokeWidth="1.5"
-        />
-      </svg>
+      {waveLayers.map((layer, index) => (
+        <svg
+          key={layer.className}
+          className={cn(
+            "home-wave absolute bottom-0 left-0 w-[200%] max-w-none",
+            layer.className,
+          )}
+          viewBox="0 0 2880 120"
+          preserveAspectRatio="none"
+          fill={fills[index]}
+          stroke={index === 0 ? "var(--home-cy)" : "none"}
+          strokeWidth="2"
+        >
+          {/* Two identical halves make the loop seamless. */}
+          <path d={layer.path} />
+          <path d={layer.path} transform="translate(1440 0)" />
+        </svg>
+      ))}
     </div>
   );
 }

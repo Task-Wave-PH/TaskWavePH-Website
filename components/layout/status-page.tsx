@@ -5,12 +5,15 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export function StatusPage({
   kind,
+  dark = false,
   title,
   description,
   homeHref,
   children,
 }: {
   kind: "access" | "not-found";
+  /** Public pages use the dark site style; admin stays light. */
+  dark?: boolean;
   title: string;
   description: string;
   homeHref: string;
@@ -20,6 +23,7 @@ export function StatusPage({
   return (
     <main
       id="main-content"
+      data-site-theme={dark ? "dark" : undefined}
       className="flex min-h-dvh flex-1 flex-col bg-secondary/40 px-5 py-5 sm:px-8 sm:py-8 lg:py-10"
     >
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
@@ -28,7 +32,7 @@ export function StatusPage({
           aria-label="TaskWavePH home"
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <BrandLogo eager />
+          <BrandLogo eager surface={dark ? "dark" : "light"} />
         </Link>
         <span className="hidden text-xs font-medium text-muted-foreground sm:block sm:text-sm">
           {kind === "access" ? "Staff workspace" : "TaskWavePH"}

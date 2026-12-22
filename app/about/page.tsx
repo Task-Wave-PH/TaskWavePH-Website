@@ -70,8 +70,8 @@ export default async function Page({
           </figcaption>
         </figure>
       </section>
-      <section aria-labelledby="themes-title">
-        <h2 id="themes-title" className="text-2xl font-semibold">
+      <section aria-labelledby="wavemakers-title">
+        <h2 id="wavemakers-title" className="text-2xl font-semibold">
           {wavemakers.title}
         </h2>
         <ul className="mt-6 grid gap-5 md:grid-cols-3">

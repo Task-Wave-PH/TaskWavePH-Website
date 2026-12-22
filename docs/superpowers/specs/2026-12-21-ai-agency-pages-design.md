@@ -42,12 +42,15 @@ still holds, keep it and edit only the words that describe the old positioning.
   - The journey uses the owner's three steps (Show us the busywork / We build
     your AI team / Agents deliver, you decide).
   - Page title: "Three steps to your own AI team."
+  - The owner's steps describe delivery, so they do not link to the enquiry
+    walkthrough step by step. The walkthrough follows under its own heading,
+    "What happens after you enquire"; its `#step-N` anchors remain.
   - The detailed walkthrough stays as website guidance (allowed by AGENTS.md).
     One sentence changes: "Filipino talent, communication, and organized
     processes" becomes "AI agents, Wavemakers and organized processes".
 - **About:**
-  - "Who we are" uses the owner's footer line and the Wavemakers paragraph,
-    plus the location.
+  - The page description is the owner's footer line. "Who we are" uses the
+    hero and Wavemakers paragraphs, plus the location.
   - "What guides our work" becomes the owner's founder quote and the three
     Wavemaker cards (build / train / watch over).
   - The closing section is reworded to list the AI services by name, with no
@@ -63,6 +66,7 @@ still holds, keep it and edit only the words that describe the old positioning.
 - **SEO:**
   - Page titles and descriptions move to AI wording.
   - The Organization JSON-LD description uses the owner's footer line.
+  - The sitewide default and business enquiry metadata move to AI wording.
   - The shared OG image and its alt text stay, because the image is unchanged.
 - **Cleanup:**
   - Remove the now-unused `areas`, `themes` and `steps` from

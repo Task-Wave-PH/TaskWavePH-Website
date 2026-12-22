@@ -8,11 +8,11 @@ Preserve official brand taglines; avoid invented vacancies, benefits, statistics
 
 | Route             | Primary topic                                        |
 | ----------------- | ---------------------------------------------------- |
-| /                 | Philippine outsourcing and business support          |
-| /areas-of-work    | Outsourcing services and six service areas           |
-| /how-it-works     | Business enquiry and outsourcing discussion steps    |
-| /about            | Philippine outsourcing agency and confirmed location |
-| /business-enquiry | Discuss outsourcing needs                            |
+| /                 | AI-powered outsourcing agency                        |
+| /areas-of-work    | Six AI-powered services                              |
+| /how-it-works     | AI-team steps and what follows an enquiry            |
+| /about            | AI-powered agency, Wavemakers and confirmed location |
+| /business-enquiry | Discuss an AI team                                   |
 | /careers          | Careers and published open roles                     |
 | /careers/[jobId]  | The published role's title and location              |
 | /apply            | Recruitment application                              |

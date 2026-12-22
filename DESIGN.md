@@ -66,7 +66,7 @@ homepage design ("TaskWavePH AI-powered website - Homepage.html"); its copy and
 claims are approved as written and live verbatim in `features/home/content.ts`
 (including the $400/agent/month starting price, the Rubelyn Aquino founder quote,
 the OneMiners sample-short demo, named agents and the performance claims). Do
-not extend those claims elsewhere without owner review. The homepage leads with
+not add or strengthen claims without owner review. The homepage leads with
 **Pay for progress. Not repetitive work.** on a dark navy surface using the
 derived `taskwaveph-logo-on-dark.png`. Services, How It Works, About and the
 shared footer reuse that approved copy on their existing light layouts; service
@@ -479,9 +479,9 @@ and furniture remain visible. Adjacent service text describes the meaning, so
 these decorative illustrations use empty alt text.
 
 The homepage keeps short summary cards. The dedicated Services page expands each
-service into an alternating image/text section with support examples to discuss,
-anchor navigation, and business enquiry links. Examples do not guarantee scope,
-availability, outcomes, or specific working arrangements.
+service into an alternating image/text section with the owner's approved service text, anchor navigation, and
+business enquiry links, followed by the AI-versus-you split. Scope and working
+arrangements are agreed per business.
 
 ## Careers and job postings
 

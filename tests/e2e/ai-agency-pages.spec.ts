@@ -89,6 +89,9 @@ test.describe("AI-agency positioning beyond the homepage", () => {
       await expect(
         main.getByRole("heading", { name: title, exact: true }),
       ).toBeVisible();
+    await expect(main).toContainText(
+      "I built AI agents for my own team first.",
+    );
     await expect(main).toContainText("Rubelyn Aquino, Founder and CEO");
     await expect(main).toContainText("Dagupan City, Pangasinan");
     await expect(main).not.toContainText(oldPositioning);
@@ -122,5 +125,21 @@ test.describe("AI-agency positioning beyond the homepage", () => {
       .locator('script[type="application/ld+json"]')
       .allTextContents();
     expect(ld.join("\n")).toContain("AI-powered outsourcing agency");
+  });
+
+  test("enquiry page and sitewide default metadata use the AI positioning", async ({
+    page,
+  }) => {
+    await page.goto("/business-enquiry");
+    await expect(page).toHaveTitle(/Discuss Your AI Team/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "Tell us which tasks eat up your week and which TaskWavePH AI services interest you.",
+    );
+    await page.goto("/this-page-does-not-exist");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "An AI-powered outsourcing agency. AI agents do the work, people make the calls.",
+    );
   });
 });

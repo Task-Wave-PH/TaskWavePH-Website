@@ -339,9 +339,10 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
 - New business enquiries offer the six homepage AI services; stored leads keep
   their earlier service strings.
 - Services, How It Works, About, the footer, navigation ("AI Services") and the
-  Organization description reuse the owner's homepage copy only, on the existing
-  light page layout. Services keep their original section anchors so shared links
-  still resolve. The How It Works enquiry walkthrough remains website guidance.
+  Organization description reuse the owner's homepage copy alongside neutral
+  guidance, on the existing light layout. Add no new claims there. Services keep their original section anchors so shared links
+  still resolve. The How It Works enquiry walkthrough is separate website guidance;
+  do not pair it with the owner's three delivery steps.
 - The 3D WaveOffice (three.js) loads client-side only when its section nears the
   viewport. Reduced motion, missing WebGL, or a failed start keep the static floor
   view. Wheel zoom requires Ctrl/Cmd and vertical touch swipes scroll the page, so

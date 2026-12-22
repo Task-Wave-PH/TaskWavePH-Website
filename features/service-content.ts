@@ -5,18 +5,18 @@ import { aiServices } from "@/features/home/content";
  * anchors predate the AI-agency positioning and stay unchanged so shared
  * links and footer links keep working.
  */
-const anchors = [
-  "customer-support",
-  "digital-marketing",
-  "web-development",
-  "virtual-assistance",
-  "admin-business-support",
-  "lead-generation-sales",
-] as const;
+const anchors = {
+  support: "customer-support",
+  marketing: "digital-marketing",
+  code: "web-development",
+  assistant: "virtual-assistance",
+  admin: "admin-business-support",
+  leads: "lead-generation-sales",
+} as const satisfies Record<(typeof aiServices)[number]["icon"], string>;
 
-export const serviceDetails = aiServices.map(({ title, text }, index) => ({
-  id: anchors[index],
-  image: anchors[index],
+export const serviceDetails = aiServices.map(({ icon, title, text }) => ({
+  id: anchors[icon],
+  image: anchors[icon],
   title,
   text,
 }));

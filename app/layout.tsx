@@ -1,3 +1,4 @@
+import { footerTagline } from "@/features/home/content";
 import { isLocalPreview } from "@/lib/dev-preview";
 import { PreviewJobsProvider } from "@/components/jobs/preview-provider";
 import type { Metadata } from "next";
@@ -37,17 +38,16 @@ const poppins = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "TaskWavePH | Outsourcing & Business Support",
+    default: "AI-Powered Outsourcing Agency | TaskWavePH",
     template: "%s | TaskWavePH",
   },
-  description:
-    "Philippine talent and business support services to help your company streamline operations and grow.",
+  description: footerTagline,
   openGraph: {
     type: "website",
     locale: "en_PH",
     siteName: "TaskWavePH",
-    title: "TaskWavePH | Outsourcing & Business Support",
-    description: "We handle the tasks. You focus on growth.",
+    title: "AI-Powered Outsourcing Agency | TaskWavePH",
+    description: footerTagline,
   },
 };
 

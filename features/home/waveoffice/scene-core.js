@@ -88,8 +88,8 @@ export function buildWaveOffice(T, canvas, opts) {
     if (bub === c.id) opts.onActivity(c.id);
   };
 
-  // Throws when WebGL is unavailable; the caller falls back to the floor view.
-  const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  // The caller owns the renderer so it can release it if this build throws.
+  const r = opts.renderer;
   r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   r.shadowMap.enabled = !opts.reducedShadows;
   r.shadowMap.type = T.PCFSoftShadowMap;
@@ -578,6 +578,7 @@ export function buildWaveOffice(T, canvas, opts) {
   for (let i = 0; i < 14; i++)
     box(0.12, 3, 0.1, oak, -20.2 + i * 0.22, 1.85, -13.78);
   new T.TextureLoader().load(opts.logoSrc, (tx) => {
+    if (opts.isDisposed()) return tx.dispose();
     tx.colorSpace = T.SRGBColorSpace;
     tx.repeat.set(1, LOGO_BAND);
     tx.offset.set(0, (1 - LOGO_BAND) / 2);
@@ -1253,16 +1254,17 @@ export function buildWaveOffice(T, canvas, opts) {
     visible = en[0].isIntersecting;
   });
   io.observe(canvas);
-  const clock = new T.Clock(),
+  const timer = new T.Timer(),
     tmp = new T.Vector3();
   const g = { r, ro, io, off, view, place, chars, raf: 0 };
   resize();
   place();
   const loop = () => {
     g.raf = requestAnimationFrame(loop);
-    const dt = Math.min(0.05, clock.getDelta());
+    timer.update();
+    const dt = Math.min(0.05, timer.getDelta());
     if (!visible) return;
-    const t = clock.elapsedTime;
+    const t = timer.getElapsed();
     if (view.auto) {
       view.th += dt * 0.05;
       place();

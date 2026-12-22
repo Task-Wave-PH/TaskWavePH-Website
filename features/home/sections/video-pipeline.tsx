@@ -139,7 +139,7 @@ export function VideoPipeline() {
         <button
           type="button"
           onClick={() => setAuto((value) => !value)}
-          className="mt-3 min-h-12 w-full rounded-xl border border-white/20 text-sm font-semibold text-white hover:border-[var(--home-cy)]"
+          className="mt-3 min-h-12 w-full rounded-xl border border-white/20 text-sm font-semibold text-white hover:border-[var(--home-cy)] motion-reduce:hidden"
         >
           {auto ? videoEngine.pause : videoEngine.play}
         </button>
@@ -183,7 +183,7 @@ export function VideoPipeline() {
             </li>
           ))}
         </ul>
-        {step === 3 ? (
+        {current.showsVersions ? (
           <div
             aria-hidden="true"
             className="mt-4 grid grid-cols-8 gap-1.5 sm:grid-cols-16"

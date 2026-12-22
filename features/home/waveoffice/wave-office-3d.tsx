@@ -23,7 +23,8 @@ export default function WaveOffice3D({
   const bubble = useRef<HTMLDivElement>(null);
   const handle = useRef<WaveOfficeHandle | null>(null);
   const [selected, setSelected] = useState<OfficeCharacter | null>(null);
-  const { select } = useTeamSelection();
+  const { selected: teamSelected, select } = useTeamSelection();
+  const lastTeamSelected = useRef(teamSelected);
   const selectRef = useRef(select);
   const unavailable = useRef(onUnavailable);
   useEffect(() => {
@@ -57,6 +58,13 @@ export default function WaveOffice3D({
       office.dispose();
     };
   }, []);
+
+  // Follow choices made in Meet the team, but not the page's default agent.
+  useEffect(() => {
+    if (lastTeamSelected.current === teamSelected) return;
+    lastTeamSelected.current = teamSelected;
+    handle.current?.select(teamSelected);
+  }, [teamSelected]);
 
   return (
     <div className="relative z-10 mt-5 h-[420px] sm:h-[560px]">

@@ -191,6 +191,8 @@ export type VideoStep = {
   tool: string;
   text: string;
   rows: { label: string; tag: string; tone: RowTone }[];
+  /** Shows the grid of rendered versions under the rows. */
+  showsVersions?: boolean;
 };
 
 export const videoEngine = {
@@ -269,6 +271,7 @@ export const videoSteps: VideoStep[] = [
     tool: "Batch renderer",
     text: "Mixes hooks, voices, lengths and thumbnails into 100+ versions, so you test what lands instead of guessing.",
     rows: [row("128 versions rendered and ready to review", "Ready", "good")],
+    showsVersions: true,
   },
   {
     title: "Brand and compliance check",

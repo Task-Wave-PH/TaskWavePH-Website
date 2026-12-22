@@ -125,7 +125,8 @@ on every push to `main`, alongside Vercel's website deployment. It can also be r
 manually for `development` or, from `main` only, `production`. Each target reads
 `CONVEX_DEPLOY_KEY` from its own GitHub environment, `convex-development` or
 `convex-production`, and refuses a key for a different deployment. Never expose
-these keys to pull request workflows; the repository is public.
+these keys to pull request workflows; the repository is public. Keep the
+`convex-production` environment's deployment branches restricted to `main`.
 
 The two deployments run independently. If the Convex job fails after a merge, the
 website may be ahead of its backend: rerun the job or roll back in Vercel promptly.

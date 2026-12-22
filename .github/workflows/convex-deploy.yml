@@ -24,6 +24,8 @@ concurrency:
 jobs:
   deploy:
     name: Deploy to ${{ inputs.target || 'production' }}
+    # The convex-production environment also allows only main; that is the real control.
+    if: github.ref == 'refs/heads/main' || inputs.target == 'development'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: convex-${{ inputs.target || 'production' }}

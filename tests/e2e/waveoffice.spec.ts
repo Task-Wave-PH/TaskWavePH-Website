@@ -3,6 +3,11 @@ import { test, expect, type Page } from "@playwright/test";
 const canvasName =
   "3D view of the TaskWavePH WaveOffice with AI agents and Wavemakers walking between rooms";
 
+// CI runners draw WebGL in software, which can block the page for several seconds
+// while the first frames render. Allow for that; the checks are unchanged.
+test.setTimeout(90_000);
+const slowRender = { timeout: 30_000 };
+
 async function openOffice(page: Page) {
   await page.goto("/");
   await page
@@ -22,9 +27,12 @@ test("the 3D office loads near the viewport and its controls work", async ({
   const office = page.locator("#waveoffice");
   const canvas = office.getByRole("img", { name: canvasName });
   // three.js is a separate chunk; allow for a slow download under load.
-  await expect(canvas).toBeVisible({ timeout: 15_000 });
+  await expect(canvas).toBeVisible(slowRender);
   await expect
-    .poll(() => canvas.evaluate((node) => (node as HTMLCanvasElement).width))
+    .poll(
+      () => canvas.evaluate((node) => (node as HTMLCanvasElement).width),
+      slowRender,
+    )
     .toBeGreaterThan(0);
   for (const name of ["Zoom in", "Zoom out", "Reset view"])
     await office.getByRole("button", { name }).click();
@@ -38,13 +46,13 @@ test("scrolling over the 3D office scrolls the page instead of zooming", async (
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openOffice(page);
   const canvas = page.getByRole("img", { name: canvasName });
-  await expect(canvas).toBeVisible({ timeout: 15_000 });
+  await expect(canvas).toBeVisible(slowRender);
   const box = (await canvas.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   const before = await page.evaluate(() => window.scrollY);
   await page.mouse.wheel(0, 400);
   await expect
-    .poll(() => page.evaluate(() => window.scrollY))
+    .poll(() => page.evaluate(() => window.scrollY), slowRender)
     .toBeGreaterThan(before + 100);
 });
 
@@ -98,7 +106,7 @@ test.describe("touch", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await openOffice(page);
     const canvas = page.getByRole("img", { name: canvasName });
-    await expect(canvas).toBeVisible({ timeout: 15_000 });
+    await expect(canvas).toBeVisible(slowRender);
     await canvas.scrollIntoViewIfNeeded();
     const box = (await canvas.boundingBox())!;
     const x = box.x + box.width / 2;
@@ -115,7 +123,7 @@ test.describe("touch", () => {
       await touch("touchMove", startY - step * 25);
     await touch("touchEnd", startY - 250);
     await expect
-      .poll(() => page.evaluate(() => window.scrollY))
+      .poll(() => page.evaluate(() => window.scrollY), slowRender)
       .toBeGreaterThan(before + 100);
   });
 });
@@ -125,9 +133,9 @@ test("the 3D bubble is not re-announced to screen readers", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openOffice(page);
-  await expect(page.getByRole("img", { name: canvasName })).toBeVisible({
-    timeout: 15_000,
-  });
+  await expect(page.getByRole("img", { name: canvasName })).toBeVisible(
+    slowRender,
+  );
   // Meet the team carries the same details; the moving bubble stays visual only.
   await expect(page.getByTestId("office-bubble")).toHaveAttribute(
     "aria-hidden",
@@ -169,18 +177,18 @@ test("leaving the homepage releases every WebGL context", async ({ page }) => {
   await trackContexts(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openOffice(page);
-  await expect(page.getByRole("img", { name: canvasName })).toBeVisible({
-    timeout: 15_000,
-  });
+  await expect(page.getByRole("img", { name: canvasName })).toBeVisible(
+    slowRender,
+  );
   // Only the office itself stays live; the support probe is released.
-  await expect.poll(() => liveContexts(page)).toBe(1);
+  await expect.poll(() => liveContexts(page), slowRender).toBe(1);
   await page
     .locator("footer")
     .getByRole("link", { name: "About TaskWavePH" })
     .filter({ visible: true })
     .click();
-  await expect(page).toHaveURL(/\/about$/);
-  await expect.poll(() => liveContexts(page)).toBe(0);
+  await expect(page).toHaveURL(/\/about$/, slowRender);
+  await expect.poll(() => liveContexts(page), slowRender).toBe(0);
 });
 
 test("a failed 3D start shows the floor view and releases WebGL", async ({
@@ -194,13 +202,13 @@ test("a failed 3D start shows the floor view and releases WebGL", async ({
       () => (window as unknown as { glContexts: unknown[] }).glContexts.length,
     );
   // The probe, then the renderer whose scene build fails.
-  await expect.poll(contexts, { timeout: 15_000 }).toBeGreaterThan(1);
+  await expect.poll(contexts, slowRender).toBeGreaterThan(1);
   await expect(
     page
       .locator("#waveoffice")
       .getByRole("link", { name: /^Franzh, AI agent/ }),
   ).toBeVisible();
-  await expect.poll(() => liveContexts(page)).toBe(0);
+  await expect.poll(() => liveContexts(page), slowRender).toBe(0);
 });
 
 test("choosing an agent in Meet the team highlights them in the 3D office", async ({
@@ -208,11 +216,11 @@ test("choosing an agent in Meet the team highlights them in the 3D office", asyn
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openOffice(page);
-  await expect(page.getByRole("img", { name: canvasName })).toBeVisible({
-    timeout: 15_000,
-  });
+  await expect(page.getByRole("img", { name: canvasName })).toBeVisible(
+    slowRender,
+  );
   const bubble = page.getByTestId("office-bubble");
   await expect(bubble).toHaveText("");
   await page.getByRole("button", { name: /Cassy/ }).first().click();
-  await expect(bubble).toContainText("Cassy");
+  await expect(bubble).toContainText("Cassy", slowRender);
 });

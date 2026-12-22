@@ -112,7 +112,10 @@ test("policy pages, service footer links and workflow anchors preserve tracking"
     name: "Footer services navigation",
   });
   await expect(
-    services.getByRole("link", { name: "Digital Marketing", exact: true }),
+    services.getByRole("link", {
+      name: "AI Marketing and Content",
+      exact: true,
+    }),
   ).toHaveAttribute(
     "href",
     "/areas-of-work?source=policy-test#digital-marketing",
@@ -122,13 +125,24 @@ test("policy pages, service footer links and workflow anchors preserve tracking"
     name: "Business collaboration workflow",
   });
   await expect(workflow.getByRole("listitem")).toHaveCount(3);
-  await workflow.getByRole("link").nth(1).click();
-  await expect(page).toHaveURL(/#step-2$/);
+  // The AI-team steps describe delivery; the enquiry walkthrough is separate.
+  await expect(workflow.getByRole("link")).toHaveCount(0);
+  await page
+    .getByRole("link", { name: "What happens after you enquire", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#after-you-enquire$/);
   await expect(
     page.getByRole("heading", {
-      name: "Connect the needs with suitable support.",
+      level: 2,
+      name: "What happens after you enquire",
     }),
   ).toBeInViewport();
+  // Previously shared step links still resolve.
+  await expect(
+    page.locator("#step-2").getByRole("heading", {
+      name: "Connect the needs with suitable support.",
+    }),
+  ).toBeVisible();
   expect(await (await request.get("/sitemap.xml")).text()).toContain(
     "http://localhost:3000/terms",
   );
@@ -150,7 +164,7 @@ test("mobile footer groups open with the keyboard and preserve tracked destinati
   await toggle.focus();
   await page.keyboard.press("Enter");
   const link = services.getByRole("link", {
-    name: "Digital Marketing",
+    name: "AI Marketing and Content",
     exact: true,
   });
   await expect(link).toBeVisible();
@@ -167,6 +181,9 @@ test("mobile footer groups open with the keyboard and preserve tracked destinati
   await page.setViewportSize({ width: 1024, height: 900 });
   await expect(services.locator("summary")).toBeHidden();
   await expect(
-    services.getByRole("link", { name: "Digital Marketing", exact: true }),
+    services.getByRole("link", {
+      name: "AI Marketing and Content",
+      exact: true,
+    }),
   ).toBeVisible();
 });

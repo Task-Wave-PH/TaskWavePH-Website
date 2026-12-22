@@ -7,9 +7,13 @@ import {
 } from "@/features/applications/tracking";
 import { submissionsEnabled } from "@/lib/submission-env";
 import { pageMetadata } from "@/lib/page-metadata";
+
+const description =
+  "Tell us which tasks eat up your week and which TaskWavePH AI services interest you.";
+
 export const metadata = pageMetadata(
-  "Discuss Your Outsourcing Needs",
-  "Discuss your outsourcing needs with TaskWavePH. Enquire about customer support, marketing, web development, virtual assistance, and business support.",
+  "Discuss Your AI Team",
+  description,
   "/business-enquiry",
 );
 export default async function Page({
@@ -25,7 +29,7 @@ export default async function Page({
       query={query}
       eyebrow="Work with us"
       title="Let’s talk about your business."
-      description="Tell us which tasks eat up your week and which TaskWavePH AI services interest you."
+      description={description}
     >
       <p>
         {enabled

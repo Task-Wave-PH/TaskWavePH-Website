@@ -80,7 +80,7 @@ test("other pages keep the standard navigation and skip link", async ({
     page.getByRole("link", { name: "Skip to content" }),
   ).toBeFocused();
   for (const [label, path] of [
-    ["Services", "/areas-of-work"],
+    ["AI Services", "/areas-of-work"],
     ["How It Works", "/how-it-works"],
     ["Careers", "/careers"],
     ["About", "/about"],
@@ -134,13 +134,13 @@ test("the savings calculator updates and explains when there are no savings", as
   await dismissCookies(page);
   const now = page.getByTestId("calc-now");
   await expect(now).toHaveText("$7,833");
-  await expect(page.getByText("$32,400")).toBeVisible();
+  await expect(page.getByText("$32,400", { exact: true })).toBeVisible();
   await page.getByLabel("People doing repetitive work").fill("10");
   await expect(now).toHaveText("$15,333");
   await page.getByLabel("Monthly cost per person (USD)").fill("400");
   await page.getByLabel("How much of their work is repetitive?").fill("10");
   await expect(
-    page.getByText("At this size, AI agents may not cut your costs yet."),
+    page.getByText(/^At this size, AI agents may not cut your costs yet\./),
   ).toBeVisible();
   await expect(page.getByText("YOU COULD SAVE EACH YEAR")).toHaveCount(0);
 });
@@ -206,6 +206,8 @@ test("team members can be explored from the list and the office floor", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 850 });
+  // The floor view is the 3D fallback under reduced motion.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await dismissCookies(page);
   const team = page.locator("#office");
@@ -297,6 +299,8 @@ test.describe("final review fixes", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
+    // The floor view is the 3D fallback under reduced motion.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await dismissCookies(page);
     const team = page.locator("#office");
@@ -453,4 +457,27 @@ test.describe("final review fixes", () => {
       }),
     ).toBeGreaterThan(0.9);
   });
+});
+
+test("reduced motion hides the demo control that would do nothing", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(
+    page.locator("#video").getByRole("button", {
+      name: /Pause the demo|Play the full pipeline/,
+    }),
+  ).toHaveCount(0);
+});
+
+test("the calculator announces one short summary, not the whole panel", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const calculator = page.locator("#contact");
+  await expect(calculator.locator('[aria-live="polite"]')).toHaveCount(1);
+  await expect(calculator.locator('[aria-live="polite"]')).toHaveText(
+    "YOU PAY NOW: $7,833. WITH TASKWAVEPH: $5,133. YOU COULD SAVE EACH YEAR: $32,400.",
+  );
 });

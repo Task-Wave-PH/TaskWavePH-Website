@@ -1,15 +1,75 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
 import { rooms, waveOffice } from "../content";
 import { useTeamSelection } from "../team-selection";
 import { SectionHeading, WaveDivider } from "./section-heading";
 
+const WaveOffice3D = dynamic(() => import("../waveoffice/wave-office-3d"), {
+  ssr: false,
+  // Reserve the canvas height while three.js downloads.
+  loading: () => (
+    <div
+      aria-hidden="true"
+      data-testid="office-loading"
+      className="mt-5 h-[420px] rounded-2xl bg-[#0B1730] sm:h-[560px]"
+    />
+  ),
+});
+
+function supportsWebGL() {
+  try {
+    const probe = document.createElement("canvas");
+    const context = probe.getContext("webgl2") ?? probe.getContext("webgl");
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!context;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Static WaveOffice floor view. PR 2 layers the 3D office on top and keeps this
- * view as the no-WebGL and reduced-motion fallback.
+ * Loads the 3D office once the section nears the viewport. The static floor view
+ * is the server render and the fallback for reduced motion or missing WebGL.
  */
+function useOfficeMode() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<"floor" | "3d">("floor");
+  useEffect(() => {
+    const node = ref.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    let observer: IntersectionObserver | undefined;
+    const evaluate = () => {
+      observer?.disconnect();
+      if (motion.matches || !supportsWebGL()) {
+        setMode("floor");
+        return;
+      }
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          observer?.disconnect();
+          setMode("3d");
+        },
+        { rootMargin: "600px 0px" },
+      );
+      observer.observe(node);
+    };
+    evaluate();
+    motion.addEventListener("change", evaluate);
+    return () => {
+      observer?.disconnect();
+      motion.removeEventListener("change", evaluate);
+    };
+  }, []);
+  return { ref, mode, fallBack: () => setMode("floor") };
+}
+
 export function WaveOffice() {
+  const { ref, mode, fallBack } = useOfficeMode();
   return (
     <section
       id="waveoffice"
@@ -24,7 +84,10 @@ export function WaveOffice() {
         >
           <p>{waveOffice.body}</p>
         </SectionHeading>
-        <div className="mt-10 rounded-3xl border border-[var(--home-ln)] bg-[#0B1730] p-4 sm:p-6">
+        <div
+          ref={ref}
+          className="mt-10 rounded-3xl border border-[var(--home-ln)] bg-[#0B1730] p-4 sm:p-6"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-xs font-semibold">
               <span
@@ -35,7 +98,11 @@ export function WaveOffice() {
             </p>
             <OfficeLegend />
           </div>
-          <OfficeFloor />
+          {mode === "3d" ? (
+            <WaveOffice3D onUnavailable={fallBack} />
+          ) : (
+            <OfficeFloor />
+          )}
         </div>
       </div>
       <WaveDivider />

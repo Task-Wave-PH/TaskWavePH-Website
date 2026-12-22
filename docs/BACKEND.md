@@ -56,6 +56,11 @@ parameters through Careers, role details, and Apply. Staff can inspect them in
 applicant details and exports. Do not put names, email addresses, phone numbers,
 or referral names into campaign URLs. Referral input is not populated from URLs.
 
+Convex validates enquiry services against `features/leads/schema.ts`, whose names
+come from `features/home/content.ts`. After renaming a service, deploy Convex and
+the website together: while they differ, enquiries that select a renamed service
+are rejected. Stored leads keep their earlier names.
+
 Deploy the additive optional Convex field before deploying the updated form.
 Old applications require no backfill. Blank referrals are omitted, preserving
 the serialized payload and fingerprint for unchanged historical retries.

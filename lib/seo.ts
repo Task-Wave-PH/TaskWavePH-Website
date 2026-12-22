@@ -12,7 +12,7 @@ export function shareImage(siteUrl: string) {
     url: canonicalUrl(siteUrl, "/images/seo/taskwaveph-share.png"),
     width: 1200,
     height: 630,
-    alt: "TaskWavePH — Outsource. Optimize. Grow. Philippine outsourcing and business support.",
+    alt: "TaskWavePH — Pay for progress. Not repetitive work. An AI-powered outsourcing agency.",
   };
 }
 

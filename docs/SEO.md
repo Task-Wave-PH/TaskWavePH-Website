@@ -23,8 +23,8 @@ Preserve official brand taglines; avoid invented vacancies, benefits, statistics
 configured `NEXT_PUBLIC_SITE_URL` origin, without tracking queries or fragments.
 Use the production canonical hostname in Vercel (currently www.taskwaveph.com).
 
-The static social image is 1200 × 630, using the official logo, Poppins, and
-brand colors. Regenerate it with `node scripts/generate-share-image.mjs`.
+The static social image is 1200 × 630 in the dark homepage palette, using the
+official on-dark logo, Poppins, and the owner's homepage headline and tagline. Regenerate it with `node scripts/generate-share-image.mjs`.
 Homepage Organization and WebSite JSON-LD uses confirmed facts only and escapes
 script terminators. It is intentionally absent from private administration.
 

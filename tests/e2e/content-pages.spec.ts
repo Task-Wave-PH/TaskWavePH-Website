@@ -158,7 +158,9 @@ test("service details have working anchors, illustrations, and tracked enquiry l
     ).toBeGreaterThan(0);
     await expect(service.getByRole("link")).toHaveAttribute(
       "href",
-      `/business-enquiry?${query}`,
+      `/business-enquiry?${query}&${new URLSearchParams({
+        service: await service.getByRole("heading", { level: 2 }).innerText(),
+      })}`,
     );
   }
   await expect(

@@ -190,9 +190,8 @@ export default async function Page({
             resume.
           </li>
           <li>
-            Complete the application and privacy consent when submissions are
-            enabled. A confirmation appears only after your information is
-            saved.
+            Complete the application and privacy consent. A confirmation appears
+            only after your information is saved.
           </li>
         </ol>
         <h2 className="mt-8 text-2xl font-semibold">Know what to expect.</h2>

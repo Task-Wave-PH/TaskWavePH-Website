@@ -25,6 +25,9 @@ describe("public SEO", () => {
     ).toBe("https://www.taskwaveph.com/about");
   });
   it("provides a branded share image with explicit dimensions", () => {
+    expect(shareImage("https://www.taskwaveph.com").alt).toContain(
+      "AI-powered outsourcing agency",
+    );
     expect(shareImage("https://www.taskwaveph.com")).toMatchObject({
       url: "https://www.taskwaveph.com/images/seo/taskwaveph-share.png",
       width: 1200,

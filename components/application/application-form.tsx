@@ -528,9 +528,13 @@ export function ApplicationForm({
             </label>{" "}
             <Link
               href={getTrackedHref("/privacy", tracking)}
+              // A new tab keeps the entries typed into this form.
+              target="_blank"
+              rel="noopener"
               className="font-medium text-primary underline underline-offset-4"
             >
               Read the privacy notice.
+              <span className="sr-only"> (opens in a new tab)</span>
             </Link>
           </div>
         </div>

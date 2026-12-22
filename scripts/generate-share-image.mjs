@@ -9,7 +9,7 @@ const font = await readFile(
   new URL("public/fonts/poppins/Poppins-SemiBold.ttf", root),
 );
 const logo = await readFile(
-  new URL("public/logo/taskwaveph-logo-transparent.png", root),
+  new URL("public/logo/taskwaveph-logo-on-dark.png", root),
 );
 const h = React.createElement;
 const image = new ImageResponse(
@@ -22,8 +22,8 @@ const image = new ImageResponse(
         display: "flex",
         flexDirection: "column",
         padding: "64px",
-        background: "#ffffff",
-        color: "#0A1D3B",
+        background: "#0A1D3B",
+        color: "#F2F6FC",
         fontFamily: "Poppins",
         borderBottom: "12px solid #0D6EFD",
       },
@@ -39,23 +39,25 @@ const image = new ImageResponse(
       {
         style: {
           display: "flex",
-          marginTop: "72px",
-          fontSize: 66,
+          flexDirection: "column",
+          marginTop: "56px",
+          fontSize: 76,
+          lineHeight: 1.1,
           letterSpacing: "-2px",
         },
       },
-      h("span", null, "Outsource. Optimize."),
-      h("span", { style: { marginLeft: "16px", color: "#0D6EFD" } }, "Grow."),
+      h("span", null, "Pay for progress."),
+      h("span", { style: { color: "#00C2FF" } }, "Not repetitive work."),
     ),
     h(
       "div",
-      { style: { marginTop: "24px", fontSize: 30 } },
-      "Philippine outsourcing & business support",
+      { style: { marginTop: "auto", fontSize: 30 } },
+      "An AI-powered outsourcing agency.",
     ),
     h(
       "div",
-      { style: { marginTop: "auto", fontSize: 24, color: "#526176" } },
-      "TaskWavePH | Your Partner in Outsourcing.",
+      { style: { marginTop: "10px", fontSize: 26, color: "#AEBFDA" } },
+      "AI agents do the work, people make the calls.",
     ),
   ),
   {

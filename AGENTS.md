@@ -56,7 +56,7 @@ on October 1, 2026. This supersedes the original Sheets-only MVP constraints.
 ## Pages and design
 
 The public marketing audience is business clients. Home, Services (at /areas-of-work),
-How It Works, and About explain outsourcing services and lead to business enquiries.
+How It Works, and About present the AI-powered agency and lead to business enquiries.
 Careers and Apply retain the applicant journey. Shared CTAs must follow page audience.
 
 Public routes: /, /areas-of-work, /how-it-works, /careers, /about, /apply,
@@ -323,3 +323,28 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
 - Preserve existing DNS/email records, disable provider open/click tracking, and
   require explicit authorization before real mail, production enablement or DNS
   changes. See docs/BACKEND.md for configuration, quotas and cleanup behavior.
+
+## AI-agency homepage
+
+- On December 21, 2026 the owner repositioned TaskWavePH as an AI-powered agency
+  and supplied the homepage design. Its copy and claims are owner-approved as
+  written in `features/home/content.ts`; do not edit or extend them without owner
+  review. Spec: docs/superpowers/specs/2026-12-21-ai-agency-homepage-design.md.
+- The homepage is dark-only with a home header variant (section anchors plus
+  Careers). All business CTAs, including the savings calculator, link to the
+  tracked business enquiry form; never mailto links or calculator values in URLs.
+  The calculator runs client-side and stores or sends nothing.
+- Dark surfaces use `public/logo/taskwaveph-logo-on-dark.png`, derived from the
+  supplied on-black original by black-to-alpha conversion only.
+- New business enquiries offer the six homepage AI services; stored leads keep
+  their earlier service strings.
+- Services, How It Works, About, the footer, navigation ("AI Services") and the
+  Organization description reuse the owner's homepage copy alongside neutral
+  guidance, on the existing light layout. Add no new claims there. Services keep their original section anchors so shared links
+  still resolve. The How It Works enquiry walkthrough is separate website guidance;
+  do not pair it with the owner's three delivery steps.
+- The 3D WaveOffice (three.js) loads client-side only when its section nears the
+  viewport. Reduced motion, missing WebGL, or a failed start keep the static floor
+  view. Wheel zoom requires Ctrl/Cmd and vertical touch swipes scroll the page, so
+  page scrolling is never trapped; rendering
+  pauses off screen and resources are disposed on unmount.

@@ -183,7 +183,7 @@ describe("application notification emails", () => {
       company: "Synthetic company",
       contactName: "Synthetic contact",
       email: "synthetic@example.com",
-      services: ["Customer Support"],
+      services: ["AI Customer Support"],
       message: "Synthetic enquiry for testing only.",
       privacyConsent: true,
     });

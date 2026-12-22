@@ -8,8 +8,9 @@ test("campaign tracking survives multiple page hops and reaches the form", async
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`/?${query}&email=private@example.com`);
-  for (const label of ["Services", "Careers", "How It Works", "About"]) {
+  // The homepage uses section anchors; landing.spec covers its tracked links.
+  await page.goto(`/about?${query}&email=private@example.com`);
+  for (const label of ["AI Services", "Careers", "How It Works", "About"]) {
     await page
       .getByRole("navigation", { name: "Main navigation" })
       .getByRole("link", { name: label, exact: true })
@@ -124,7 +125,7 @@ test("service details have working anchors, illustrations, and tracked enquiry l
   });
   await expect(navigation.getByRole("link")).toHaveCount(6);
   await navigation
-    .getByRole("link", { name: "Digital Marketing", exact: true })
+    .getByRole("link", { name: "AI Marketing and Content", exact: true })
     .click();
   await expect(page).toHaveURL(new RegExp("#digital-marketing$"));
   const section = page.locator("#digital-marketing");
@@ -135,7 +136,7 @@ test("service details have working anchors, illustrations, and tracked enquiry l
     )
     .toBe(96);
   await expect(section.getByRole("heading", { level: 2 })).toHaveText(
-    "Keep your brand’s digital work moving.",
+    "AI Marketing and Content",
   );
   for (const id of [
     "customer-support",
@@ -155,7 +156,6 @@ test("service details have working anchors, illustrations, and tracked enquiry l
         (node) => (node as HTMLImageElement).naturalWidth,
       ),
     ).toBeGreaterThan(0);
-    await expect(service.getByRole("listitem")).toHaveCount(3);
     await expect(service.getByRole("link")).toHaveAttribute(
       "href",
       `/business-enquiry?${query}`,

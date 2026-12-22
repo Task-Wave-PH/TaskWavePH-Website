@@ -24,7 +24,7 @@ export function previewLeads(): LeadView[] {
       email: `business-${index + 1}@example.invalid`,
       phone: "+639170000000",
       companyWebsite: "",
-      services: [index % 2 ? "Virtual Assistance" : "Customer Support"],
+      services: [index % 2 ? "AI Virtual Assistants" : "AI Customer Support"],
       message:
         "Sample business enquiry. No real company or personal information.",
       privacyConsent: true,

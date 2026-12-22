@@ -1,3 +1,5 @@
+import { footerTagline } from "@/features/home/content";
+
 /** Canonicals use the configured site origin, never visitor tracking parameters. */
 export function canonicalUrl(siteUrl: string, pathname: string): string {
   const origin = new URL(siteUrl).origin;
@@ -26,8 +28,7 @@ export function companyStructuredData(siteUrl: string) {
         name: "TaskWavePH",
         url: origin,
         logo: canonicalUrl(origin, "/logo/taskwaveph-logo-transparent.png"),
-        description:
-          "TaskWavePH is a Philippine-based outsourcing and business support agency supporting global businesses through skilled professionals and efficient processes.",
+        description: footerTagline,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Dagupan City",

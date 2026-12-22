@@ -1,13 +1,12 @@
 import { z } from "zod";
 import { trackingSchema } from "../applications/schema";
-export const services = [
-  "Customer Support",
-  "Digital Marketing",
-  "Web Development",
-  "Virtual Assistance",
-  "Admin & Business Support",
-  "Lead Generation & Sales Support",
-] as const;
+import { aiServiceTitles } from "../home/content";
+
+/**
+ * Services offered on new enquiries (owner-approved AI services, 2026-12-21).
+ * Stored leads keep plain strings, so earlier outsourcing names stay readable.
+ */
+export const services = aiServiceTitles;
 export const leadSchema = z.object({
   company: z.string().trim().min(2).max(200),
   contactName: z.string().trim().min(2).max(100),

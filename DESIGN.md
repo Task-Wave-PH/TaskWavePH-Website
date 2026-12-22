@@ -58,11 +58,26 @@ performance claims, certifications, named clients, employment benefits, or
 guarantees. Do not invent founding history, leadership biographies, office
 addresses, company size, client logos, or recruitment promises.
 
+### AI-agency positioning (owner-approved 2026-12-21)
+
+TaskWavePH now presents itself as an AI-powered agency: AI agents do repetitive
+work and Filipino "Wavemakers" build, train and check them. The owner supplied the
+homepage design ("TaskWavePH AI-powered website - Homepage.html"); its copy and
+claims are approved as written and live verbatim in `features/home/content.ts`
+(including the $400/agent/month starting price, the Rubelyn Aquino founder quote,
+the OneMiners sample-short demo, named agents and the performance claims). Do
+not add or strengthen claims without owner review. The homepage leads with
+**Pay for progress. Not repetitive work.** on a dark navy surface using the
+derived `taskwaveph-logo-on-dark.png`. Services, How It Works, About and the
+shared footer reuse that approved copy on their existing light layouts; service
+sections keep their original anchors (`#customer-support` and so on). Spec:
+`docs/superpowers/specs/2026-12-21-ai-agency-pages-design.md`.
+
 ### Audience and MVP relationship
 
 The company brand primarily addresses businesses seeking outsourcing and support.
-The public website primarily serves companies seeking TaskWavePH talents and
-business support services. Home, Services, How It Works, and About address clients
+The public website primarily serves companies seeking TaskWavePH's AI-powered
+services, delivered by AI agents and checked by people. Home, Services, How It Works, and About address clients
 and lead to the business enquiry form. Careers and Apply serve applicants arriving
 through QR codes and mobile channels. Keep recruitment notices and Apply Now calls
 to action on applicant pages. Use the approved tagline and service categories for
@@ -106,7 +121,9 @@ capitalization and lettering intact.
 - Partnership line: **Your Partner in Outsourcing. Your Advantage in Growth.**
 
 Keep wording and order intact. Do not replace the primary tagline with a sticker
-slogan. Preserve text already embedded in logo files.
+slogan. Exception: the owner-approved AI-agency homepage leads with its own
+headline (see §2); the media-kit tagline remains in the logo artwork and on
+other pages. Preserve text already embedded in logo files.
 
 ### V1 guide — Voice and website guidance
 
@@ -288,15 +305,16 @@ The files below retain the original downloaded bytes. Descriptive local logo
 filenames do not imply edits or newly approved variants. Transparency means the
 file has an alpha channel; the two RGB horizontal originals have baked backgrounds.
 
-| Local file                                                                                  | Original Drive filename / source                                                            | Dimensions  | Transparency / intended use                                             |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------- |
-| [taskwaveph-symbol.png](public/logo/taskwaveph-symbol.png)                                  | [Taskwavelogo.png](https://drive.google.com/file/d/1_AZphwciej6ENXG2GLQdVR6LPas8tGqH/view)  | 1254 × 1254 | Alpha channel; standalone monogram                                      |
-| [taskwaveph-logo-transparent.png](public/logo/taskwaveph-logo-transparent.png)              | [Taskwavelogo1.png](https://drive.google.com/file/d/1SeukbCh2NXURw9J2aVyCoNfzIXP6_6QR/view) | 1448 × 1086 | Alpha channel; navy/blue horizontal logo and tagline for light surfaces |
-| [taskwaveph-logo-on-white.png](public/logo/taskwaveph-logo-on-white.png)                    | [Taskwavelogo2.png](https://drive.google.com/file/d/1h3_k-gc0q3HezqhIx84ZAAcDXBgdC_me/view) | 1448 × 1086 | Opaque light background; horizontal logo reference                      |
-| [taskwaveph-logo-on-black.png](public/logo/taskwaveph-logo-on-black.png)                    | [Taskwavelogo3.png](https://drive.google.com/file/d/14QliB3V77GkoF3VXvInTap3AkF6M8HzO/view) | 1448 × 1086 | Opaque black background; white/blue horizontal logo and tagline         |
-| [TaskwavePh-Mediakit.png](docs/brand/TaskwavePh-Mediakit.png)                               | TaskwavePh-Mediakit.png; linked in Sources                                                  | 1536 × 1024 | Alpha channel; complete reference board, not a website hero             |
-| [TWPH-stickers-set-2026-09-30.png](docs/brand/TWPH-stickers-set-2026-09-30.png)             | TWPH-stickers-set; linked in Sources                                                        | 1536 × 1024 | Opaque background; latest complete sticker reference sheet              |
-| [TaskWavePH_Merch_Production_Brief.docx](docs/brand/TaskWavePH_Merch_Production_Brief.docx) | Same filename; linked in Sources                                                            | Document    | Original production brief; not a runtime asset                          |
+| Local file                                                                                  | Original Drive filename / source                                                            | Dimensions  | Transparency / intended use                                                                                                          |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [taskwaveph-symbol.png](public/logo/taskwaveph-symbol.png)                                  | [Taskwavelogo.png](https://drive.google.com/file/d/1_AZphwciej6ENXG2GLQdVR6LPas8tGqH/view)  | 1254 × 1254 | Alpha channel; standalone monogram                                                                                                   |
+| [taskwaveph-logo-transparent.png](public/logo/taskwaveph-logo-transparent.png)              | [Taskwavelogo1.png](https://drive.google.com/file/d/1SeukbCh2NXURw9J2aVyCoNfzIXP6_6QR/view) | 1448 × 1086 | Alpha channel; navy/blue horizontal logo and tagline for light surfaces                                                              |
+| [taskwaveph-logo-on-white.png](public/logo/taskwaveph-logo-on-white.png)                    | [Taskwavelogo2.png](https://drive.google.com/file/d/1h3_k-gc0q3HezqhIx84ZAAcDXBgdC_me/view) | 1448 × 1086 | Opaque light background; horizontal logo reference                                                                                   |
+| [taskwaveph-logo-on-black.png](public/logo/taskwaveph-logo-on-black.png)                    | [Taskwavelogo3.png](https://drive.google.com/file/d/14QliB3V77GkoF3VXvInTap3AkF6M8HzO/view) | 1448 × 1086 | Opaque black background; white/blue horizontal logo and tagline                                                                      |
+| [taskwaveph-logo-on-dark.png](public/logo/taskwaveph-logo-on-dark.png)                      | Derived from taskwaveph-logo-on-black.png                                                   | 1448 × 1086 | Alpha channel; black→alpha conversion only (un-premultiplied, no redraw or recolor), user-approved 2026-12-21 for navy/dark surfaces |
+| [TaskwavePh-Mediakit.png](docs/brand/TaskwavePh-Mediakit.png)                               | TaskwavePh-Mediakit.png; linked in Sources                                                  | 1536 × 1024 | Alpha channel; complete reference board, not a website hero                                                                          |
+| [TWPH-stickers-set-2026-09-30.png](docs/brand/TWPH-stickers-set-2026-09-30.png)             | TWPH-stickers-set; linked in Sources                                                        | 1536 × 1024 | Opaque background; latest complete sticker reference sheet                                                                           |
+| [TaskWavePH_Merch_Production_Brief.docx](docs/brand/TaskWavePH_Merch_Production_Brief.docx) | Same filename; linked in Sources                                                            | Document    | Original production brief; not a runtime asset                                                                                       |
 
 Logo sources and the media kit were last modified September 29, 2026; the copied
 sticker sheet was last modified September 30, 2026. Dates are from Drive metadata.
@@ -461,9 +479,9 @@ and furniture remain visible. Adjacent service text describes the meaning, so
 these decorative illustrations use empty alt text.
 
 The homepage keeps short summary cards. The dedicated Services page expands each
-service into an alternating image/text section with support examples to discuss,
-anchor navigation, and business enquiry links. Examples do not guarantee scope,
-availability, outcomes, or specific working arrangements.
+service into an alternating image/text section with the owner's approved service text, anchor navigation, and
+business enquiry links, followed by the AI-versus-you split. Scope and working
+arrangements are agreed per business.
 
 ## Careers and job postings
 

@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { TrackingQuery } from "@/features/applications/tracking";
 import { pageMetadata } from "@/lib/page-metadata";
-import { steps } from "@/lib/brand-content";
+import { hero, howItWorks } from "@/features/home/content";
 
 const details = [
   {
@@ -31,7 +31,7 @@ const details = [
     eyebrow: "Explore the fit together",
     heading: "Connect the needs with suitable support.",
     description:
-      "We can discuss how Filipino talent, communication, and organized processes could support your operations. The conversation helps define the work instead of assuming that the same service package fits every company.",
+      "We can discuss how AI agents, our Wavemakers, and organized processes could support your operations. The conversation helps define the work instead of assuming that the same service package fits every company.",
     checklist: [
       "The skills and responsibilities the work calls for",
       "How your team communicates and coordinates tasks",
@@ -57,8 +57,8 @@ const details = [
 ];
 
 export const metadata = pageMetadata(
-  "How Outsourcing Support Works",
-  "Share your business needs, discuss suitable outsourcing support, and agree on next steps with TaskWavePH.",
+  "How Your AI Team Works",
+  "Tell us the tasks that eat up your week. Our Wavemakers set up AI agents trained on your tools, and only the important calls land on your desk.",
   "/how-it-works",
 );
 export default async function Page({
@@ -71,29 +71,17 @@ export default async function Page({
     <ContentPage
       query={query}
       eyebrow="Working together"
-      title="Business support starts with a conversation."
-      description="Tell us what your team needs. Together, we can explore how TaskWavePH’s talent and services could support your operations."
+      title={howItWorks.title}
+      description={hero.note}
     >
-      <section aria-labelledby="journey-title">
-        <div className="mb-10 max-w-2xl">
-          <p className="text-sm font-semibold text-primary">
-            Outsource. Optimize. Grow.
-          </p>
-          <h2 id="journey-title" className="mt-3 text-3xl font-semibold">
-            From your priorities to a shared plan.
-          </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Our approach starts with understanding the work. Here is how a
-            business enquiry can move the conversation forward.
-          </p>
-        </div>
+      <section aria-label="How it works">
         <ol
           aria-label="Business collaboration workflow"
           className="grid gap-6 lg:grid-cols-3 lg:gap-8"
         >
-          {steps.map(({ title, description }, index) => (
+          {howItWorks.steps.map(({ title, text }, index) => (
             <li key={title} className="relative">
-              {index < steps.length - 1 && (
+              {index < howItWorks.steps.length - 1 && (
                 <>
                   <span
                     aria-hidden="true"
@@ -105,10 +93,7 @@ export default async function Page({
                   />
                 </>
               )}
-              <a
-                href={`#step-${index + 1}`}
-                className="relative grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 rounded-xl lg:flex lg:flex-col lg:items-center lg:text-center"
-              >
+              <div className="relative grid grid-cols-[48px_minmax(0,1fr)] items-start gap-4 lg:flex lg:flex-col lg:items-center lg:text-center">
                 <span
                   aria-hidden="true"
                   className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-white ring-8 ring-background"
@@ -116,41 +101,54 @@ export default async function Page({
                   0{index + 1}
                 </span>
                 <div>
-                  <h3 className="text-lg font-semibold">{title}</h3>
+                  <h2 className="text-lg font-semibold">{title}</h2>
                   <p className="mt-3 leading-relaxed text-muted-foreground">
-                    {description}
+                    {text}
                   </p>
-                  <span className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary">
-                    Explore this step{" "}
-                    <ArrowRight aria-hidden="true" className="size-4" />
-                  </span>
                 </div>
-              </a>
+              </div>
             </li>
           ))}
         </ol>
+        <a
+          href="#after-you-enquire"
+          className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          What happens after you enquire
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </a>
       </section>
-      <div className="space-y-10 sm:space-y-14">
+      <section
+        id="after-you-enquire"
+        aria-labelledby="enquiry-title"
+        className="space-y-10 sm:space-y-14"
+      >
+        <div className="max-w-2xl">
+          <h2 id="enquiry-title" className="text-3xl font-semibold">
+            What happens after you enquire
+          </h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Our approach starts with understanding the work. Here is how a
+            business enquiry can move the conversation forward.
+          </p>
+        </div>
         {details.map(
           (
             { icon: Icon, eyebrow, heading, description, checklist, outcome },
             index,
           ) => (
-            <section
+            <div
               id={`step-${index + 1}`}
               key={heading}
               className="grid gap-8 border-t pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16"
             >
               <MotionReveal>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-primary">
-                  <span className="rounded-full bg-secondary px-3 py-1.5">
-                    Step 0{index + 1}
-                  </span>
                   {eyebrow}
                 </div>
-                <h2 className="mt-5 text-2xl font-semibold sm:text-3xl">
+                <h3 className="mt-5 text-2xl font-semibold sm:text-3xl">
                   {heading}
-                </h2>
+                </h3>
                 <p className="mt-5 leading-relaxed text-muted-foreground">
                   {description}
                 </p>
@@ -160,9 +158,9 @@ export default async function Page({
                 className="rounded-2xl bg-secondary/70 p-5 sm:p-8"
               >
                 <Icon aria-hidden="true" className="size-7 text-primary" />
-                <h3 className="mt-4 text-lg font-semibold">
+                <h4 className="mt-4 text-lg font-semibold">
                   What we can discuss
-                </h3>
+                </h4>
                 <ul className="mt-5 space-y-4">
                   {checklist.map((item) => (
                     <li
@@ -186,18 +184,17 @@ export default async function Page({
                   </p>
                 </div>
               </MotionReveal>
-            </section>
+            </div>
           ),
         )}
-      </div>
+      </section>
       <section className="rounded-2xl border-l-4 border-brand-cyan bg-brand-navy px-6 py-8 text-white sm:px-10">
         <h2 className="text-2xl font-semibold text-white">
           Clear expectations. A stronger foundation.
         </h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-white/85">
-          Reliable teams, efficient processes, and scalable solutions are the
-          themes behind TaskWavePH’s work. The right support starts with a clear
-          conversation about what your business needs.
+          AI agents do the work, people make the calls. The right support starts
+          with a clear conversation about what your business needs.
         </p>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85">
           Submitting an enquiry starts that conversation. It does not create a

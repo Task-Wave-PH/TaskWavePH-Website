@@ -1,9 +1,11 @@
-import type * as THREE from "three";
+import type { WebGLRenderer } from "three";
 
 export function buildWaveOffice(
-  T: typeof THREE,
+  T: object,
   canvas: HTMLCanvasElement,
   opts: {
+    renderer: WebGLRenderer;
+    isDisposed(): boolean;
     reducedShadows: boolean;
     logoSrc: string;
     getBubble(): HTMLElement | null;

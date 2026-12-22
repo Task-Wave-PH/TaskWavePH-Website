@@ -9,6 +9,7 @@ import {
 import { BrandLogo } from "./brand-logo";
 import { CookieNotice } from "./cookie-notice";
 import { serviceDetails } from "@/features/service-content";
+import { footerTagline } from "@/features/home/content";
 
 function FooterLinkGroup({
   title,
@@ -52,10 +53,7 @@ export function Footer({ query = {} }: { query?: TrackingQuery }) {
           <p className="text-lg font-semibold text-brand-navy">
             Outsource. Optimize. Grow.
           </p>
-          <p className="max-w-sm leading-relaxed">
-            Philippine talent and business support for global teams. We handle
-            the tasks. You focus on growth.
-          </p>
+          <p className="max-w-sm leading-relaxed">{footerTagline}</p>
           <p className="flex max-w-sm items-start gap-2 leading-relaxed">
             <MapPin
               aria-hidden="true"

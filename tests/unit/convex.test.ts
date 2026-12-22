@@ -281,6 +281,7 @@ describe("Convex intake and administration", () => {
           email: "sample@example.invalid",
           phone: "",
           companyWebsite: "",
+          // An earlier outsourcing name: stored leads stay valid after renames.
           services: ["Customer Support"],
           message: "Sample business enquiry",
           privacyConsent: true,

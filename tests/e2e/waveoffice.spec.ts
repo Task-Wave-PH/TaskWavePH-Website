@@ -134,3 +134,85 @@ test("the 3D bubble is not re-announced to screen readers", async ({
     "true",
   );
 });
+
+/** Records WebGL contexts so tests can check that they are released. */
+async function trackContexts(page: Page, { block2d = false } = {}) {
+  await page.addInitScript((block) => {
+    const contexts: WebGLRenderingContext[] = [];
+    Object.assign(window, { glContexts: contexts });
+    const proto = HTMLCanvasElement.prototype as unknown as {
+      getContext(
+        this: HTMLCanvasElement,
+        type: string,
+        ...rest: unknown[]
+      ): unknown;
+    };
+    const original = proto.getContext;
+    proto.getContext = function (type, ...rest) {
+      if (block && type === "2d") return null;
+      const context = original.call(this, type, ...rest);
+      if (context && type.startsWith("webgl"))
+        contexts.push(context as WebGLRenderingContext);
+      return context;
+    };
+  }, block2d);
+}
+const liveContexts = (page: Page) =>
+  page.evaluate(
+    () =>
+      (
+        window as unknown as { glContexts: WebGLRenderingContext[] }
+      ).glContexts.filter((context) => !context.isContextLost()).length,
+  );
+
+test("leaving the homepage releases every WebGL context", async ({ page }) => {
+  await trackContexts(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openOffice(page);
+  await expect(page.getByRole("img", { name: canvasName })).toBeVisible({
+    timeout: 15_000,
+  });
+  // Only the office itself stays live; the support probe is released.
+  await expect.poll(() => liveContexts(page)).toBe(1);
+  await page
+    .locator("footer")
+    .getByRole("link", { name: "About TaskWavePH" })
+    .filter({ visible: true })
+    .click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect.poll(() => liveContexts(page)).toBe(0);
+});
+
+test("a failed 3D start shows the floor view and releases WebGL", async ({
+  page,
+}) => {
+  await trackContexts(page, { block2d: true });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openOffice(page);
+  const contexts = () =>
+    page.evaluate(
+      () => (window as unknown as { glContexts: unknown[] }).glContexts.length,
+    );
+  // The probe, then the renderer whose scene build fails.
+  await expect.poll(contexts, { timeout: 15_000 }).toBeGreaterThan(1);
+  await expect(
+    page
+      .locator("#waveoffice")
+      .getByRole("link", { name: /^Franzh, AI agent/ }),
+  ).toBeVisible();
+  await expect.poll(() => liveContexts(page)).toBe(0);
+});
+
+test("choosing an agent in Meet the team highlights them in the 3D office", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openOffice(page);
+  await expect(page.getByRole("img", { name: canvasName })).toBeVisible({
+    timeout: 15_000,
+  });
+  const bubble = page.getByTestId("office-bubble");
+  await expect(bubble).toHaveText("");
+  await page.getByRole("button", { name: /Cassy/ }).first().click();
+  await expect(bubble).toContainText("Cassy");
+});

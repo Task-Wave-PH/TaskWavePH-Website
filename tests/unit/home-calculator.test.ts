@@ -3,6 +3,7 @@ import { calculateSavings } from "../../features/home/calculator";
 import {
   AGENT_PRICE_USD,
   CALCULATOR_DEFAULTS,
+  CALCULATOR_RANGES,
 } from "../../features/home/content";
 
 describe("calculateSavings", () => {
@@ -18,32 +19,36 @@ describe("calculateSavings", () => {
     expect(r.saves).toBe(true);
   });
 
-  it("reports no savings, with finite figures, when agents cost more than the work", () => {
+  it("reports no savings when agents cost more than the work they take over", () => {
     const r = calculateSavings({
       staff: 1,
-      cost: 50,
-      auto: 0,
+      cost: 400,
+      auto: 10,
       leave: 0,
-      train: 2000,
+      train: 0,
     });
+    expect(r.now).toBe(400);
+    expect(r.next).toBeCloseTo(760, 6);
     expect(r.saves).toBe(false);
-    expect(Number.isFinite(r.pct)).toBe(true);
-    expect(Number.isFinite(r.barPct)).toBe(true);
+    expect(r.barPct).toBe(100);
   });
 
-  it("keeps the comparison bar between 4% and 100%", () => {
-    expect(
-      calculateSavings({
-        staff: 1,
-        cost: 1500,
-        auto: 100,
-        leave: 0,
-        train: 2000,
-      }).barPct,
-    ).toBeGreaterThanOrEqual(4);
-    expect(
-      calculateSavings({ staff: 1, cost: 50, auto: 0, leave: 0, train: 2000 })
-        .barPct,
-    ).toBeLessThanOrEqual(100);
+  it("stays finite and in bounds at every slider extreme", () => {
+    const ends = (key: keyof typeof CALCULATOR_RANGES) => [
+      CALCULATOR_RANGES[key].min,
+      CALCULATOR_RANGES[key].max,
+    ];
+    for (const staff of ends("staff"))
+      for (const cost of ends("cost"))
+        for (const auto of ends("auto"))
+          for (const leave of ends("leave"))
+            for (const train of ends("train")) {
+              const r = calculateSavings({ staff, cost, auto, leave, train });
+              expect(Object.values(r).every((v) => Number.isFinite(+v))).toBe(
+                true,
+              );
+              expect(r.barPct).toBeGreaterThanOrEqual(4);
+              expect(r.barPct).toBeLessThanOrEqual(100);
+            }
   });
 });

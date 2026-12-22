@@ -66,17 +66,18 @@ homepage design ("TaskWavePH AI-powered website - Homepage.html"); its copy and
 claims are approved as written and live verbatim in `features/home/content.ts`
 (including the $400/agent/month starting price, the Rubelyn Aquino founder quote,
 the OneMiners sample-short demo, named agents and the performance claims). Do
-not extend those claims elsewhere without owner review. The homepage leads with
+not add or strengthen claims without owner review. The homepage leads with
 **Pay for progress. Not repetitive work.** on a dark navy surface using the
 derived `taskwaveph-logo-on-dark.png`. Services, How It Works, About and the
-shared footer still use the earlier outsourcing copy until a follow-up project
-moves them.
+shared footer reuse that approved copy on their existing light layouts; service
+sections keep their original anchors (`#customer-support` and so on). Spec:
+`docs/superpowers/specs/2026-12-21-ai-agency-pages-design.md`.
 
 ### Audience and MVP relationship
 
 The company brand primarily addresses businesses seeking outsourcing and support.
-The public website primarily serves companies seeking TaskWavePH talents and
-business support services. Home, Services, How It Works, and About address clients
+The public website primarily serves companies seeking TaskWavePH's AI-powered
+services, delivered by AI agents and checked by people. Home, Services, How It Works, and About address clients
 and lead to the business enquiry form. Careers and Apply serve applicants arriving
 through QR codes and mobile channels. Keep recruitment notices and Apply Now calls
 to action on applicant pages. Use the approved tagline and service categories for
@@ -478,9 +479,9 @@ and furniture remain visible. Adjacent service text describes the meaning, so
 these decorative illustrations use empty alt text.
 
 The homepage keeps short summary cards. The dedicated Services page expands each
-service into an alternating image/text section with support examples to discuss,
-anchor navigation, and business enquiry links. Examples do not guarantee scope,
-availability, outcomes, or specific working arrangements.
+service into an alternating image/text section with the owner's approved service text, anchor navigation, and
+business enquiry links, followed by the AI-versus-you split. Scope and working
+arrangements are agreed per business.
 
 ## Careers and job postings
 

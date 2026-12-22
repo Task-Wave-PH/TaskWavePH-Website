@@ -5,7 +5,6 @@ import {
 } from "../../features/submissions/validation";
 import { leadSchema, services } from "../../features/leads/schema";
 import { aiServiceTitles } from "../../features/home/content";
-import { leadData } from "../../convex/validators";
 import { isAdminHostname, isLocalHostname } from "../../lib/admin-host";
 vi.mock("server-only", () => ({}));
 import { submissionsEnabled, getSubmissionEnv } from "../../lib/submission-env";
@@ -155,14 +154,6 @@ describe("submission protections", () => {
   });
   it("offers the six homepage AI services on new enquiries", () => {
     expect([...services]).toEqual([...aiServiceTitles]);
-  });
-  it("keeps stored lead services as free strings for historical names", () => {
-    const stored = leadData.fields.services as unknown as {
-      kind: string;
-      element: { kind: string };
-    };
-    expect(stored.kind).toBe("array");
-    expect(stored.element.kind).toBe("string");
   });
   it("recognizes only the configured admin host", () => {
     expect(

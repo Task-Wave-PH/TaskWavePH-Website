@@ -1,5 +1,71 @@
-import * as THREE from "three";
+import {
+  ACESFilmicToneMapping,
+  BoxGeometry,
+  CanvasTexture,
+  CapsuleGeometry,
+  CylinderGeometry,
+  DirectionalLight,
+  Fog,
+  Group,
+  HemisphereLight,
+  Light,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PCFSoftShadowMap,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PointLight,
+  Raycaster,
+  RepeatWrapping,
+  RingGeometry,
+  SRGBColorSpace,
+  Scene,
+  SphereGeometry,
+  Sprite,
+  SpriteMaterial,
+  Texture,
+  TextureLoader,
+  Timer,
+  TorusGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from "three";
 import { buildWaveOffice } from "./scene-core.js";
+
+/** Only the classes the scene uses, so the bundler can drop the rest of three. */
+const sceneClasses = {
+  ACESFilmicToneMapping,
+  BoxGeometry,
+  CanvasTexture,
+  CapsuleGeometry,
+  CylinderGeometry,
+  DirectionalLight,
+  Fog,
+  Group,
+  HemisphereLight,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PCFSoftShadowMap,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PointLight,
+  Raycaster,
+  RepeatWrapping,
+  RingGeometry,
+  SRGBColorSpace,
+  Scene,
+  SphereGeometry,
+  Sprite,
+  SpriteMaterial,
+  TextureLoader,
+  Timer,
+  TorusGeometry,
+  Vector2,
+  Vector3,
+};
 
 export type OfficeCharacter = {
   id: string;
@@ -29,7 +95,6 @@ export type WaveOfficeHandle = {
 
 type Built = {
   g: {
-    r: THREE.WebGLRenderer;
     ro: ResizeObserver;
     io: IntersectionObserver;
     off: (() => void)[];
@@ -37,7 +102,7 @@ type Built = {
     place(): void;
     raf: number;
   };
-  scene: THREE.Scene;
+  scene: Scene;
   chars: Record<string, OfficeCharacter>;
   getBub(): string | null;
   setBub(id: string | null): void;
@@ -53,10 +118,22 @@ export function createWaveOffice(
   canvas: HTMLCanvasElement,
   options: WaveOfficeOptions,
 ): WaveOfficeHandle {
-  const built = buildWaveOffice(THREE, canvas, {
-    ...options,
-    logoSrc: OFFICE_LOGO_SRC,
-  }) as Built;
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+  let disposed = false;
+  let built: Built;
+  try {
+    built = buildWaveOffice(sceneClasses, canvas, {
+      ...options,
+      renderer,
+      isDisposed: () => disposed,
+      logoSrc: OFFICE_LOGO_SRC,
+    }) as Built;
+  } catch (error) {
+    disposed = true;
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw error;
+  }
   const { g, scene, chars } = built;
   // Narrow canvases start closer so the office is not lost in the frame.
   const startRadius = () => (canvas.clientWidth < 640 ? 36 : 47);
@@ -88,12 +165,15 @@ export function createWaveOffice(
         : null;
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(g.raf);
       g.ro.disconnect();
       g.io.disconnect();
       g.off.forEach((remove) => remove());
       scene.traverse((object) => {
-        const mesh = object as THREE.Mesh;
+        // Lights own their shadow maps.
+        if (object instanceof Light) object.dispose();
+        const mesh = object as Mesh;
         mesh.geometry?.dispose();
         const materials = Array.isArray(mesh.material)
           ? mesh.material
@@ -102,11 +182,14 @@ export function createWaveOffice(
             : [];
         for (const material of materials) {
           for (const value of Object.values(material))
-            if (value instanceof THREE.Texture) value.dispose();
+            if (value instanceof Texture) value.dispose();
           material.dispose();
         }
       });
-      g.r.dispose();
+      renderer.dispose();
+      // Browsers cap live contexts, so release this one now. A canvas still in the
+      // page is being reused (React Strict Mode) and needs its context.
+      if (!canvas.isConnected) renderer.forceContextLoss();
     },
   };
 }

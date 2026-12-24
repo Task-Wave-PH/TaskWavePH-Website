@@ -602,7 +602,8 @@ is displayed. Proxy-blocked page requests render the shared 404 while preserving
 Preserve the existing brand and public page structure. Use compact mobile logo
 and illustration panels; contain service artwork without cropping. Shared title
 bands use 40px mobile vertical padding and content sections use 40px mobile gaps.
-Desktop navigation marks the active page with a subtle blue underline.
+Desktop navigation marks the active page with a subtle blue underline. All pages
+share the same seven links; Home appears in the mobile menu and through the logo.
 
 Below 640px, footer navigation groups use native expandable disclosures; company
 identity, location, and policy links stay visible. The cookie notice is a compact

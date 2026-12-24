@@ -2,8 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "./brand-logo";
 import { BusinessLink } from "./business-link";
 import { ApplyLink } from "./apply-link";
-import { SiteNavigation, type NavigationVariant } from "./site-navigation";
-import { cn } from "@/lib/utils";
+import { SiteNavigation } from "./site-navigation";
 import {
   getApplyHref,
   getTrackedHref,
@@ -15,10 +14,8 @@ export function Header({
   applyHref,
   query = {},
   audience = "business",
-  variant = "default",
 }: {
   applyHref?: string;
-  variant?: NavigationVariant;
   audience?: "business" | "applicant";
   query?: TrackingQuery;
 }) {
@@ -39,27 +36,19 @@ export function Header({
           <BrandLogo
             eager
             surface="dark"
-            className={
-              variant === "home" ? "lg:w-[170px] xl:w-[210px]" : undefined
-            }
+            className="lg:w-[170px] xl:w-[210px]"
           />
         </Link>
         <SiteNavigation
           query={getTracking(query)}
           audience={audience}
-          variant={variant}
           ctaHref={
             audience === "applicant"
               ? (applyHref ?? getApplyHref(query))
               : getTrackedHref("/business-enquiry", query)
           }
         />
-        <div
-          className={cn(
-            "hidden lg:block",
-            variant === "home" && "[&_a]:whitespace-nowrap",
-          )}
-        >
+        <div className="hidden lg:block [&_a]:whitespace-nowrap">
           {audience === "applicant" ? (
             <ApplyLink href={applyHref ?? getApplyHref(query)} compact />
           ) : (

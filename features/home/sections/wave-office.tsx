@@ -68,16 +68,17 @@ function useOfficeMode() {
   return { ref, mode, fallBack: () => setMode("floor") };
 }
 
-export function WaveOffice() {
+export function WaveOffice({ page = false }: { page?: boolean }) {
   const { ref, mode, fallBack } = useOfficeMode();
   return (
     <section
       id="waveoffice"
       aria-labelledby="waveoffice-title"
-      className="relative pt-24 pb-44"
+      className={cn("relative pb-44", page ? "pt-12 lg:pt-20" : "pt-24")}
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
+          page={page}
           id="waveoffice-title"
           eyebrow={waveOffice.eyebrow}
           title={waveOffice.title}

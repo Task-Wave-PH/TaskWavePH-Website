@@ -39,7 +39,7 @@ export default async function Home({
           __html: serializeJsonLd(companyStructuredData(getSiteUrl())),
         }}
       />
-      <Header query={query} variant="home" />
+      <Header query={query} />
       <main id="main-content" className="home-dark overflow-x-clip">
         <Hero enquiryHref={enquiryHref} />
         <WaveEffect />

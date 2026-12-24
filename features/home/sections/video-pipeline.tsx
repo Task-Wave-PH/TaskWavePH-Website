@@ -32,7 +32,11 @@ function useReducedMotion() {
   return reduced;
 }
 
-export function VideoPipeline() {
+export function VideoPipeline({
+  titleAs: StepTitle = "h3",
+}: {
+  titleAs?: "h2" | "h3";
+}) {
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(true);
   const [visible, setVisible] = useState(false);
@@ -160,7 +164,9 @@ export function VideoPipeline() {
           {toolName}
           {toolDetail ? ` · ${toolDetail}` : ""}
         </p>
-        <h3 className="mt-3 text-2xl font-bold">{current.title}</h3>
+        <StepTitle className="mt-3 text-2xl font-bold">
+          {current.title}
+        </StepTitle>
         <p className="mt-2 text-sm leading-relaxed text-[var(--home-mu)]">
           {current.text}
         </p>

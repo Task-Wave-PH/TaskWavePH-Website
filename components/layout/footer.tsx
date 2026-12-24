@@ -68,6 +68,9 @@ export function Footer({ query = {} }: { query?: TrackingQuery }) {
               {[
                 ["About TaskWavePH", "/about"],
                 ["How it works", "/how-it-works"],
+                ["WaveOffice", "/waveoffice"],
+                ["AI Video", "/ai-video"],
+                ["Wavemakers", "/wavemakers"],
                 ["Work with us", "/business-enquiry"],
                 ["Careers", "/careers"],
                 ["Applicant form", "/apply"],

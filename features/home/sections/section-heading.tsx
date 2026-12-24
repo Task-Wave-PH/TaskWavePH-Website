@@ -8,7 +8,10 @@ export function SectionHeading({
   children,
   eyebrowClassName,
   className,
+  page = false,
 }: {
+  /** The section opens its own page, so its title is the page heading. */
+  page?: boolean;
   id: string;
   eyebrow?: string;
   title: string;
@@ -16,6 +19,7 @@ export function SectionHeading({
   eyebrowClassName?: string;
   className?: string;
 }) {
+  const Title = page ? "h1" : "h2";
   return (
     <div className={cn("max-w-2xl", className)}>
       {eyebrow ? (
@@ -28,12 +32,15 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2
+      <Title
         id={id}
-        className="mt-3 text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.6rem]"
+        className={cn(
+          "mt-3 text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.6rem]",
+          page && "text-[2.3rem] leading-[1.12] sm:text-5xl sm:leading-[1.08]",
+        )}
       >
         {title}
-      </h2>
+      </Title>
       {children ? (
         <div className="mt-4 leading-relaxed text-[var(--home-mu)]">
           {children}

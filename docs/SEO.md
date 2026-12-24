@@ -10,6 +10,9 @@ Preserve official brand taglines; avoid invented vacancies, benefits, statistics
 | ----------------- | ---------------------------------------------------- |
 | /                 | AI-powered outsourcing agency                        |
 | /areas-of-work    | Six AI-powered services                              |
+| /waveoffice       | The 3D office and AI team                            |
+| /ai-video         | AI video pipeline, step by step                      |
+| /wavemakers       | The people who build and check the agents            |
 | /how-it-works     | AI-team steps and what follows an enquiry            |
 | /about            | AI-powered agency, Wavemakers and confirmed location |
 | /business-enquiry | Discuss an AI team                                   |

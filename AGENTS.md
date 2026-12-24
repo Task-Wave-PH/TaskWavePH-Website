@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -56,10 +56,10 @@ on October 1, 2026. This supersedes the original Sheets-only MVP constraints.
 ## Pages and design
 
 The public marketing audience is business clients. Home, Services (at /areas-of-work),
-How It Works, and About present the AI-powered agency and lead to business enquiries.
+WaveOffice, AI Video, Wavemakers, How It Works, and About present the AI-powered agency and lead to business enquiries.
 Careers and Apply retain the applicant journey. Shared CTAs must follow page audience.
 
-Public routes: /, /areas-of-work, /how-it-works, /careers, /about, /apply,
+Public routes: /, /areas-of-work, /waveoffice, /ai-video, /wavemakers, /how-it-works, /careers, /about, /apply,
 /business-enquiry, /privacy, /terms, and confirmation routes. Service areas are not verified
 vacancies; only approved staff-published job postings are vacancies. Do not invent roles, employee benefits, statistics, or contacts.
 
@@ -330,8 +330,10 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   and supplied the homepage design. Its copy and claims are owner-approved as
   written in `features/home/content.ts`; do not edit or extend them without owner
   review. Spec: docs/superpowers/specs/2026-12-21-ai-agency-homepage-design.md.
-- The homepage is dark-only with a home header variant (section anchors plus
-  Careers). All business CTAs, including the savings calculator, link to the
+- The homepage is dark-only. Every public page shares one header whose links open
+  pages, never homepage sections (requested December 24, 2026). WaveOffice, AI
+  Video and Wavemakers pages render the homepage sections with `page` headings, so
+  copy stays in one place. Keep homepage section anchors working for shared links. All business CTAs, including the savings calculator, link to the
   tracked business enquiry form; never mailto links or calculator values in URLs.
   The calculator runs client-side and stores or sends nothing.
 - Dark surfaces use `public/logo/taskwaveph-logo-on-dark.png`, derived from the
@@ -358,3 +360,11 @@ noindex and do not appear in the sitemap. Slugs are server-managed, not form inp
   view. Wheel zoom requires Ctrl/Cmd and vertical touch swipes scroll the page, so
   page scrolling is never trapped; rendering
   pauses off screen and resources are disposed on unmount.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

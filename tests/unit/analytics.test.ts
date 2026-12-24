@@ -19,6 +19,14 @@ describe("public analytics privacy boundary", () => {
       )?.url,
     ).toBe(`${origin}/careers/job123`);
   });
+  it.each(["/waveoffice", "/ai-video", "/wavemakers"])("counts %s", (path) => {
+    expect(
+      filterAnalyticsEvent(
+        { type: "pageview", url: `${origin}${path}` },
+        origin,
+      )?.url,
+    ).toBe(`${origin}${path}`);
+  });
   it.each([
     "/admin",
     "/admin/users",

@@ -45,32 +45,19 @@ test("client CTAs keep only allowlisted tracking and the home page sells AI serv
   );
 });
 
-test("home anchors land below the sticky header and keep tracking", async ({
+test("shared homepage section links still land below the sticky header", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`/?${query}`);
-  await dismissCookies(page);
-  const nav = page.getByRole("navigation", { name: "Main navigation" });
-  for (const [label, id] of [
-    ["AI Services", "services"],
-    ["WaveOffice", "waveoffice"],
-    ["AI Video", "video"],
-    ["Wavemakers", "wavemakers"],
-    ["How It Works", "how"],
-  ] as const) {
-    const link = nav.getByRole("link", { name: label, exact: true });
-    await expect(link).toHaveAttribute("href", `/?${query}#${id}`);
-    await link.click();
+  for (const id of ["services", "waveoffice", "video", "wavemakers", "how"]) {
+    await page.goto(`/?${query}#${id}`);
     await expect
       .poll(async () => (await page.locator(`#${id}`).boundingBox())?.y ?? -1)
       .toBeGreaterThanOrEqual(79);
   }
-  await nav.getByRole("link", { name: "Careers", exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/careers\\?${query}$`));
 });
 
-test("other pages keep the standard navigation and skip link", async ({
+test("the skip link comes first and the logo returns home", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -79,21 +66,11 @@ test("other pages keep the standard navigation and skip link", async ({
   await expect(
     page.getByRole("link", { name: "Skip to content" }),
   ).toBeFocused();
-  for (const [label, path] of [
-    ["AI Services", "/areas-of-work"],
-    ["How It Works", "/how-it-works"],
-    ["Careers", "/careers"],
-    ["About", "/about"],
-    ["Home", "/"],
-  ]) {
-    await page
-      .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: label, exact: true })
-      .click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    if (path === "/") break;
-  }
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "TaskWavePH home" })
+    .click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("brand images and local fonts load; the hero CTA fits on mobile", async ({

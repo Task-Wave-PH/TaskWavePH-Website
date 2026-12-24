@@ -1,16 +1,21 @@
+import { cn } from "@/lib/utils";
 import { videoEngine } from "../content";
 import { SectionHeading, WaveDivider } from "./section-heading";
 import { VideoPipeline } from "./video-pipeline";
 
-export function VideoEngine() {
+export function VideoEngine({ page = false }: { page?: boolean }) {
   return (
     <section
       id="video"
       aria-labelledby="video-title"
-      className="relative bg-[linear-gradient(180deg,#0E2548_0%,#0A1D3B_100%)] pt-24 pb-44"
+      className={cn(
+        "relative bg-[linear-gradient(180deg,#0E2548_0%,#0A1D3B_100%)] pb-44",
+        page ? "pt-12 lg:pt-20" : "pt-24",
+      )}
     >
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
+          page={page}
           id="video-title"
           eyebrow={videoEngine.eyebrow}
           eyebrowClassName="text-[var(--home-amber)]"
@@ -32,7 +37,7 @@ export function VideoEngine() {
             </li>
           ))}
         </ul>
-        <VideoPipeline />
+        <VideoPipeline titleAs={page ? "h2" : "h3"} />
       </div>
       <WaveDivider next="background" />
     </section>

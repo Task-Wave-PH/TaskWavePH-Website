@@ -1,15 +1,17 @@
+import { cn } from "@/lib/utils";
 import { howItWorks, wavemakers } from "../content";
 import { SectionHeading, WaveDivider } from "./section-heading";
 
-export function Wavemakers() {
+export function Wavemakers({ page = false }: { page?: boolean }) {
   return (
     <section
       id="wavemakers"
       aria-labelledby="wavemakers-title"
-      className="relative pt-24 pb-44"
+      className={cn("relative pb-44", page ? "pt-12 lg:pt-20" : "pt-24")}
     >
       <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
         <SectionHeading
+          page={page}
           id="wavemakers-title"
           eyebrow={wavemakers.eyebrow}
           title={wavemakers.title}
